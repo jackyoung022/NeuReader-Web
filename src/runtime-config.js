@@ -17,8 +17,8 @@ export function validateModeManifest(m,mode,version,revision){
     (m.variant??"single")!==mode.variant||(m.maxThreads??1)<mode.threads)throw Error("运行组件版本或线程配置不匹配，请重新构建");
   return m;
 }
-export async function fetchModeManifest(mode,version,revision){
-  const response=await fetch(new URL("../"+mode.directory+"/manifest.json",import.meta.url));
+export async function fetchModeManifest(mode,version,revision,{signal}={}){
+  const response=await fetch(new URL("../"+mode.directory+"/manifest.json",import.meta.url),{signal});
   if(!response.ok)throw Error("缺少 "+mode.directory+" 运行组件");
   const manifest=await response.json();
   if(mode.device==="webgpu"){

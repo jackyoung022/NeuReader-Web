@@ -3,6 +3,7 @@ import {prepareBook,progress,timeLabel,nextPosition,language,isSpeakableText,nex
 import {all,get,put,remove,clear,fingerprint} from "./storage.js";
 import {NeuralSpeech} from "./engines.js";
 import {mobilePlatform} from "./mobile-playback.js";
+import {audioOutputLabel,boundedCheck,checkDeviceCapabilities} from "./device-diagnostics.js";
 import {probeNeuTTSWebGPU} from "./webgpu-probe.js";
 import {runtimeMode,supportsThreads,fetchModeManifest,recommendedMode} from "./runtime-config.js";
 import {MODEL_BYTES,MODEL_ASSETS,MODEL_REVISION,RUNTIME_VERSION,VOICES,modelStatus,downloadModels,saveAsset,removeModels} from "./model.js";
@@ -29,6 +30,8 @@ let highlightedNode=null,highlightedIndex=-1,highlightedAt=-2,highlightedLen=0;
 let busy=false,modelController=null,taskGeneration=0,initialModeSelected=false;
 let modelReady=null,runtimeAvailable={wasm:null,"wasm-mt2":null,"wasm-mt4":null,webgpu:null};
 const platform=mobilePlatform(),lookahead=platform==="desktop"?2:3;
+// This is a synchronous routing decision, not a GPU or model readiness test.
+$("audio-output-status").textContent=audioOutputLabel(platform);
 const neural=new NeuralSpeech(message=>{if(phase!=="paused")status(message);},{platform,onInterruption:message=>{
   if(phase!=="idle"){phase="paused";status(message);updateControls();}
 }});
@@ -91,6 +94,7 @@ function syncSidebar(){
 }
 mobileLayout.addEventListener("change",syncSidebar);syncSidebar();
 function showSettings(panel,opener=document.activeElement){
+  $("audio-output-status").textContent=audioOutputLabel(platform);
   if(panel)selectSettings(panel);
   if(!settingsDialog.open){settingsOpener=opener;settingsDialog.showModal();}
 }
@@ -270,7 +274,7 @@ async function waitForReadingPause(engine,previous,next,played,token){
 async function start(selection=null){
   if(!book||busy)return;
   if(needsModelSetup()){showSettings("model");status("请先配置本地 NeuTTS");return;}
-  stop("准备朗读…",false);
+  initialModeSelected=true;stop("准备朗读…",false);
   const token=++generation;selectionMode=!!selection;const engine=activeEngine();
   phase="loading";updateControls();
   try{
@@ -346,7 +350,7 @@ $("next").onclick=()=>{const playing=phase!=="idle";stop();jump(nextPosition(boo
 $("prev-chapter").onclick=()=>chooseChapter(chapter-1);$("next-chapter").onclick=()=>chooseChapter(chapter+1);
 $("language").onchange=()=>{stop("语言已切换");updateVoices();};
 $("voice").onchange=()=>stop("声音已切换");
-$("device").onchange=()=>{stop("后端已切换");neural.disposeWorker();updateEngineDescription();updateSetupPrompt();try{localStorage.setItem("neureader-device",$("device").value);}catch{}};
+$("device").onchange=()=>{initialModeSelected=true;stop("后端已切换");neural.disposeWorker();updateEngineDescription();updateSetupPrompt();try{localStorage.setItem("neureader-device",$("device").value);}catch{}};
 $("rate").oninput=()=>{$("rate-value").textContent=(+$("rate").value).toFixed(2).replace(/0$/,"")+"×";updateControls();};
 $("rate").onchange=()=>{if(phase!=="idle")stop("语速已更新，点击继续");};
 $("pause-profile").onchange=()=>{try{localStorage.setItem("neureader-pause-profile",currentPauseProfile());}catch{}updatePausePreview();updateControls();};
@@ -382,7 +386,7 @@ document.addEventListener("keydown",e=>{
   if(e.code==="Space"&&!settingsDialog.open&&!/INPUT|SELECT|BUTTON|TEXTAREA|A/.test(e.target.tagName)&&!e.target.closest(".read-segment")){e.preventDefault();togglePlayback();}
 });
 $("wasm-status").textContent=typeof WebAssembly==="object"?"支持":"不可用";
-(async()=>{try{const adapter=await navigator.gpu?.requestAdapter();$("gpu-status").textContent=adapter?"设备可用":"不可用";$("gpu-dot").classList.toggle("unavailable",!adapter);}catch{$("gpu-status").textContent="不可用";$("gpu-dot").classList.add("unavailable");}})();
+$("thread-status").textContent=supportsThreads()?"支持 · 检查运行组件中":"无跨域隔离";
 $("gpu-probe").onclick=()=>task("正在验证 NeuTTS 真实权重 WebGPU 算子…",async signal=>{
   neural.disposeWorker();
   const node=$("gpu-probe-result");node.replaceChildren(make("p","hint","读取本地授权权重并验证五个真实 Q8_0 张量…"));
@@ -394,37 +398,71 @@ $("gpu-probe").onclick=()=>task("正在验证 NeuTTS 真实权重 WebGPU 算子�
   }catch(error){node.textContent=signal.aborted?"已取消":"算子未通过："+error.message;throw error;}
 });
 const mb=n=>(n/1e6).toFixed(1)+" MB";
+let modelRefreshVersion=0;
 async function refreshModel(){
-  try{
-    const m=await modelStatus();modelReady=m.ready;
-    $("model-size").textContent=mb(m.bytes)+" / "+mb(MODEL_BYTES);
-    $("model-progress").value=m.bytes/MODEL_BYTES;
-    $("model-state").textContent=m.ready?"两份官方 GGUF 已缓存":"缺少模型，请下载或手动导入";
-    $("model-files").replaceChildren(...m.files.map(file=>make("div","", (file.ready?"✓ ":"○ ")+(file.name.includes("backbone")?"Backbone":"Decoder")+" · "+mb(file.size))));
-  }catch{modelReady=false;$("model-state").textContent="浏览器存储不可用，无法持久化模型";}
-  try{const estimate=await navigator.storage?.estimate?.();const persisted=await navigator.storage?.persisted?.();$("storage-state").textContent=estimate?.quota?"站点存储约 "+mb(estimate.usage||0)+" / "+mb(estimate.quota)+" · "+(persisted?"持久存储":"可能被回收"):"存储配额未知";$("persist-storage").hidden=!!persisted||!navigator.storage?.persist;}catch{$("storage-state").textContent="存储配额未知";}
-  let single=false,multi=false,gpu=false;
-  try{await fetchModeManifest(runtimeMode("wasm"),RUNTIME_VERSION,MODEL_REVISION);single=true;}catch{}
-  const isolated=supportsThreads();
-  if(isolated)try{await fetchModeManifest(runtimeMode("wasm-mt4"),RUNTIME_VERSION,MODEL_REVISION);multi=true;}catch{}
-  if(navigator.gpu)try{await fetchModeManifest(runtimeMode("webgpu"),RUNTIME_VERSION,MODEL_REVISION);const adapter=await navigator.gpu.requestAdapter({powerPreference:"high-performance"});gpu=!!adapter&&(adapter.info?.isFallbackAdapter??adapter.isFallbackAdapter)===false;}catch{}
-  for(const option of $("device").options){if(option.value.startsWith("wasm-mt"))option.disabled=!multi;else if(option.value==="webgpu")option.disabled=!gpu;}
-  if(initialModeSelected&&$("device").value==="webgpu"&&!gpu){stop("WebGPU 当前不可用，请手动选择 WASM 后端");}
-  if(!initialModeSelected&&(single||multi||gpu)){
-    let preferred;try{preferred=localStorage.getItem("neureader-device");}catch{}
-    const recommended=recommendedMode({single,multi,gpu,cores:navigator.hardwareConcurrency,preferred});
-    $("device").value=recommended;initialModeSelected=true;
-    if(preferred&&preferred!==recommended)status("已保存的后端当前不可用，已选择同一 NeuTTS 的可用后端： "+recommended);
-  }
-  runtimeAvailable={wasm:single,"wasm-mt2":multi,"wasm-mt4":multi,webgpu:gpu};
-  updateEngineDescription();updateSetupPrompt();
-  $("audio-output-status").textContent=platform==="ios"?"原生媒体播放":platform==="android"?"Web Audio · 移动缓冲":"Web Audio";
-  $("thread-status").textContent=multi?"2 / 4 线程可测试":isolated?"支持 · 缺多线程组件":"无跨域隔离";
-  $("runtime-state").textContent=single?(multi?"WASM 1 / 2 / 4 线程已部署":"WASM 单线程已部署"):(multi?"WASM 多线程已部署":"缺少 WASM 运行组件");
-  $("runtime-state").classList.toggle("available",single||multi);
+  const ticket=++modelRefreshVersion;
+  // Model and quota reads are independent; a delayed estimate must not block
+  // model download, settings, device checks, or the book list.
+  await Promise.all([
+    boundedCheck(()=>modelStatus(),10000).then(result=>{
+      if(ticket!==modelRefreshVersion||busy)return;
+      if(result.state==="ok"){
+        const m=result.value;modelReady=m.ready;
+        $("model-size").textContent=mb(m.bytes)+" / "+mb(MODEL_BYTES);
+        $("model-progress").value=m.bytes/MODEL_BYTES;
+        $("model-state").textContent=m.ready?"两份官方 GGUF 已缓存":"缺少模型，请下载或手动导入";
+        $("model-files").replaceChildren(...m.files.map(file=>make("div","", (file.ready?"✓ ":"○ ")+(file.name.includes("backbone")?"Backbone":"Decoder")+" · "+mb(file.size))));
+      }else if(result.state==="timeout"){$("model-state").textContent="读取模型缓存超时 · 未删除权重，请重试";}
+      else{modelReady=false;$("model-state").textContent="浏览器存储不可用，无法持久化模型";}
+      updateSetupPrompt();
+    }),
+    Promise.all([boundedCheck(()=>navigator.storage?.estimate?.(),4000),boundedCheck(()=>navigator.storage?.persisted?.(),4000)]).then(([quota,persistence])=>{
+      if(ticket!==modelRefreshVersion||busy)return;
+      const estimate=quota.value,persisted=persistence.value;
+      $("storage-state").textContent=estimate?.quota?"站点存储约 "+mb(estimate.usage||0)+" / "+mb(estimate.quota)+" · "+(persisted?"持久存储":"可能被回收"):quota.state==="timeout"?"存储配额查询超时 · 不影响朗读":"存储配额未知";
+      $("persist-storage").hidden=!!persisted||!navigator.storage?.persist;
+    })
+  ]);
 }
+let capabilityRun=null;
+function refreshCapabilities(){
+  if(capabilityRun)return capabilityRun;
+  let preferred;try{preferred=localStorage.getItem("neureader-device");}catch{}
+  let cpuDone=false,gpuDone=false;
+  const updateBackend=()=>{
+    const {wasm:single,"wasm-mt4":multi,webgpu:gpu}=runtimeAvailable;
+    for(const option of $("device").options){if(option.value.startsWith("wasm-mt"))option.disabled=multi!==true;else if(option.value==="webgpu")option.disabled=gpu!==true;}
+    // Never change the configured engine while audio is being generated or
+    // played. A stored GPU preference waits only for the bounded GPU probe.
+    if(!initialModeSelected&&phase==="idle"&&!busy&&cpuDone&&(preferred!=="webgpu"||gpuDone)&&(single||multi||gpu)){
+      const recommended=recommendedMode({single,multi,gpu,cores:navigator.hardwareConcurrency,preferred});
+      $("device").value=recommended;initialModeSelected=true;
+      if(preferred&&preferred!==recommended)status("已保存的后端当前不可用，已选择同一 NeuTTS 的可用后端： "+recommended);
+    }
+    updateEngineDescription();updateSetupPrompt();
+  };
+  $("gpu-status").textContent=navigator.gpu?"检测中":"不可用";
+  $("refresh-device").disabled=true;
+  capabilityRun=checkDeviceCapabilities({nav:navigator,isolated:supportsThreads(),readManifest:(device,signal)=>fetchModeManifest(runtimeMode(device),RUNTIME_VERSION,MODEL_REVISION,{signal}),
+    onCPU:({single,multi,isolated})=>{
+      cpuDone=true;const singleOK=single.state==="ok",multiOK=multi.state==="ok",timedOut=single.state==="timeout"||multi.state==="timeout";
+      runtimeAvailable.wasm=singleOK;runtimeAvailable["wasm-mt2"]=runtimeAvailable["wasm-mt4"]=multiOK;
+      $("thread-status").textContent=multiOK?"2 / 4 线程可测试":!isolated?"无跨域隔离":multi.state==="timeout"?"组件检测超时":"支持 · 缺多线程组件";
+      $("runtime-state").textContent=singleOK?(multiOK?"WASM 1 / 2 / 4 线程已部署":"WASM 单线程已部署"):(multiOK?"WASM 多线程已部署":timedOut?"运行组件检测超时 · 可重新检测":"缺少 WASM 运行组件");
+      $("runtime-state").classList.toggle("available",singleOK||multiOK);updateBackend();
+    },
+    onAdapter:result=>{
+      const available=result.state==="ok"&&!!result.value;
+      $("gpu-status").textContent=available?"设备可用":result.state==="timeout"?"检测超时 · 可用 WASM":"不可用";
+      $("gpu-dot").classList.toggle("unavailable",!available);
+    },
+    onGPU:result=>{gpuDone=true;runtimeAvailable.webgpu=result.available;updateBackend();}
+  }).catch(()=>{$("gpu-status").textContent="检测异常 · 可重新检测";}).finally(()=>{capabilityRun=null;$("refresh-device").disabled=false;});
+  return capabilityRun;
+}
+$("refresh-device").onclick=()=>{if(!busy){void refreshCapabilities();void refreshModel();}};
 function setBusy(value){
-  busy=value;
+  busy=value;if(value)modelRefreshVersion++;
   for(const id of ["download-model","import-model","init-model","clear-model","benchmark","gpu-probe","clear-cache","language","voice","device","pause-profile","backup-progress","restore-progress","import-btn"])$(id).disabled=value;
   $("cancel-model").hidden=!value;$("cancel-task").hidden=!value;$("settings-status").hidden=!value;
   $("cancel-model").disabled=false;$("cancel-task").disabled=false;updateControls();
@@ -512,8 +550,9 @@ if("serviceWorker" in navigator){
     })
     .catch(()=>{$("pwa-status").textContent="开发模式 · 构建并预览后可验证 PWA 安装";});
 }else $("pwa-status").textContent="当前浏览器不支持 Service Worker";
-await refreshModel();
-const lastBench=await safe(get("settings","benchmark"));if(lastBench?.results?.length){showBenchmark(lastBench);$("inference-status").textContent="历史实测记录";}
+// Optional diagnostics run in the background, not in the startup chain.
+updateEngineDescription();void refreshCapabilities();void refreshModel();
+void boundedCheck(()=>get("settings","benchmark"),8000).then(({value:lastBench})=>{if(lastBench?.results?.length&&$("inference-status").textContent==="未实测"){showBenchmark(lastBench);$("inference-status").textContent="历史实测记录";}});
 updateVoices();books.set(sample.id,sample);const stored=await safe(all("books"));for(const value of stored||[])books.set(value.id,value);
 let lastBook="demo";try{lastBook=localStorage.getItem("neureader-last-book")||"demo";}catch{}
 await openBook(books.has(lastBook)?lastBook:"demo");

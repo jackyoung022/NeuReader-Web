@@ -6,6 +6,8 @@
   Referrer-Policy: no-referrer
 /sw.js
   Cache-Control: no-cache
+/update.html
+  Cache-Control: no-store
 /neutts-runtime/neutts.wasm
   Content-Type: application/wasm
 /neutts-runtime-mt/neutts.wasm

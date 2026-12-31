@@ -10,7 +10,7 @@ const server=http.createServer(async(req,res)=>{
   try{
     if(req.method!=="GET"&&req.method!=="HEAD"){res.writeHead(405);return res.end();}
     const url=new URL(req.url,"http://localhost"),name=decodeURIComponent(url.pathname);
-    const app=name==="/"||name==="/index.html"||name==="/chrome-smoke.html"||name==="/styles.css"||/^\/src\/[a-z0-9-]+\.js$/.test(name);
+    const app=name==="/"||name==="/index.html"||name==="/chrome-smoke.html"||name==="/update.html"||name==="/styles.css"||/^\/src\/[a-z0-9-]+\.js$/.test(name);
     const asset=name==="/licenses/"||/^\/licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+$/.test(name)||/^\/neutts-runtime(?:-mt)?\/licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+$/.test(name)||/^\/neutts-frontend\/(manifest\.json|frontend\.(mjs|wasm|data)|licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+)$/.test(name)||name==="/manifest.webmanifest"||/^\/icons\/icon-(192|512)\.png$/.test(name)||/^\/neutts-runtime(?:-mt)?\/(manifest\.json|neutts\.(mjs|wasm|data|worker\.(mjs|js)))$/.test(name);
     const sw=dist&&name==="/sw.js";
     if(!app&&!asset&&!sw){res.writeHead(404);return res.end("Not found");}
