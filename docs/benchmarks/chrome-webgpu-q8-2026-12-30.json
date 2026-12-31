@@ -1,0 +1,223 @@
+{
+  "status": "pass",
+  "kind": "neutts-real-q8-operators",
+  "modelInference": false,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false,
+    "features": [
+      "depth32float-stencil8",
+      "rg11b10ufloat-renderable",
+      "texture-formats-tier1",
+      "bgra8unorm-storage",
+      "texture-compression-bc",
+      "dual-source-blending",
+      "core-features-and-limits",
+      "float32-filterable",
+      "indirect-first-instance",
+      "texture-compression-astc-sliced-3d",
+      "float32-blendable",
+      "atomic-vec2u-min-max",
+      "subgroup-size-control",
+      "texture-compression-unaligned",
+      "texture-compression-astc",
+      "texture-compression-etc2",
+      "depth-clip-control",
+      "texture-compression-bc-sliced-3d",
+      "shader-f16",
+      "texture-formats-tier2",
+      "timestamp-query",
+      "clip-distances",
+      "primitive-index",
+      "texture-component-swizzle",
+      "subgroups"
+    ],
+    "maxStorageBufferBindingSize": 134217728
+  },
+  "inventory": [
+    {
+      "file": "neutts-backbone-q8_0.gguf",
+      "tensorCount": 130,
+      "q8Matrices": 49
+    },
+    {
+      "file": "neutts-decoder-q8_0.gguf",
+      "tensorCount": 145,
+      "q8Matrices": 11
+    }
+  ],
+  "results": [
+    {
+      "file": "neutts-backbone-q8_0.gguf",
+      "tensor": "blocks.0.qkv.weight",
+      "ggmlType": "Q8_0",
+      "rows": 1536,
+      "cols": 512,
+      "block": 32,
+      "maxError": 4.470348358154297e-8,
+      "maxRef": 0.4598791003227234,
+      "relativeL2": 9.524908309520409e-8,
+      "limit": 0.00014598791003227234,
+      "cpuReferenceMs": 4.234999895095825,
+      "uploadMs": 2.930000066757202,
+      "medianMs": 0.24500000476837158,
+      "medianReadbackMs": 0.7000000476837158,
+      "dispatchTrials": [
+        0.7400000095367432,
+        0.7250001430511475,
+        0.24000000953674316,
+        0.23000001907348633,
+        0.2849998474121094,
+        0.25,
+        0.24000000953674316,
+        0.2350001335144043
+      ],
+      "readbackTrials": [
+        0.28999996185302734,
+        0.26999998092651367,
+        0.7000000476837158,
+        0.7100000381469727,
+        0.7100000381469727
+      ]
+    },
+    {
+      "file": "neutts-backbone-q8_0.gguf",
+      "tensor": "blocks.0.w1.weight",
+      "ggmlType": "Q8_0",
+      "rows": 2048,
+      "cols": 512,
+      "block": 32,
+      "maxError": 5.960464477539063e-8,
+      "maxRef": 0.6834378838539124,
+      "relativeL2": 9.061086598708163e-8,
+      "limit": 0.00016834378838539126,
+      "cpuReferenceMs": 6.5849997997283936,
+      "uploadMs": 0.934999942779541,
+      "medianMs": 0.2850000858306885,
+      "medianReadbackMs": 0.3000001907348633,
+      "dispatchTrials": [
+        0.315000057220459,
+        0.3149998188018799,
+        0.2950000762939453,
+        0.41499996185302734,
+        0.26999998092651367,
+        0.25999999046325684,
+        0.27500009536743164,
+        0.27499985694885254
+      ],
+      "readbackTrials": [
+        0.3000001907348633,
+        0.2950000762939453,
+        0.309999942779541,
+        0.2999999523162842,
+        0.309999942779541
+      ]
+    },
+    {
+      "file": "neutts-backbone-q8_0.gguf",
+      "tensor": "blocks.0.w2.weight",
+      "ggmlType": "Q8_0",
+      "rows": 512,
+      "cols": 2048,
+      "block": 32,
+      "maxError": 7.450580596923828e-8,
+      "maxRef": 0.4989287853240967,
+      "relativeL2": 1.289048247763471e-7,
+      "limit": 0.00014989287853240968,
+      "cpuReferenceMs": 6.259999990463257,
+      "uploadMs": 0.7699999809265137,
+      "medianMs": 0.24749994277954102,
+      "medianReadbackMs": 0.25999999046325684,
+      "dispatchTrials": [
+        0.6549999713897705,
+        0.7100000381469727,
+        0.690000057220459,
+        0.24499988555908203,
+        0.25,
+        0.23000001907348633,
+        0.23000001907348633,
+        0.2200000286102295
+      ],
+      "readbackTrials": [
+        0.24499988555908203,
+        0.24000000953674316,
+        0.25999999046325684,
+        0.41500020027160645,
+        0.27499985694885254
+      ]
+    },
+    {
+      "file": "neutts-decoder-q8_0.gguf",
+      "tensor": "tf.0.qkv",
+      "ggmlType": "Q8_0",
+      "rows": 1536,
+      "cols": 512,
+      "block": 32,
+      "maxError": 1.7881393432617188e-7,
+      "maxRef": 1.5680627822875977,
+      "relativeL2": 9.395347380166749e-8,
+      "limit": 0.0002568062782287598,
+      "cpuReferenceMs": 5.669999837875366,
+      "uploadMs": 0.6750001907348633,
+      "medianMs": 0.2849999666213989,
+      "medianReadbackMs": 0.2850000858306885,
+      "dispatchTrials": [
+        0.3149998188018799,
+        0.2799999713897705,
+        0.29000020027160645,
+        0.2849998474121094,
+        0.2999999523162842,
+        0.2850000858306885,
+        0.2849998474121094,
+        0.2799999713897705
+      ],
+      "readbackTrials": [
+        0.2850000858306885,
+        0.804999828338623,
+        0.315000057220459,
+        0.2849998474121094,
+        0.27500009536743164
+      ]
+    },
+    {
+      "file": "neutts-decoder-q8_0.gguf",
+      "tensor": "tf.0.w2",
+      "ggmlType": "Q8_0",
+      "rows": 512,
+      "cols": 1280,
+      "block": 32,
+      "maxError": 2.384185791015625e-7,
+      "maxRef": 2.623236656188965,
+      "relativeL2": 1.0553091695909564e-7,
+      "limit": 0.0003623236656188965,
+      "cpuReferenceMs": 3.119999885559082,
+      "uploadMs": 0.5799999237060547,
+      "medianMs": 0.5950000286102295,
+      "medianReadbackMs": 0.23000001907348633,
+      "dispatchTrials": [
+        0.35500001907348633,
+        0.25999999046325684,
+        0.880000114440918,
+        0.7400000095367432,
+        0.7000000476837158,
+        0.7200000286102295,
+        0.21499991416931152,
+        0.49000000953674316
+      ],
+      "readbackTrials": [
+        0.2350001335144043,
+        0.2999999523162842,
+        0.2200000286102295,
+        0.21499991416931152,
+        0.23000001907348633
+      ]
+    }
+  ],
+  "testedAt": "2026-12-30T12:47:08.292Z",
+  "chromeProduct": "Chrome/159.0.8154.113",
+  "headless": true
+}

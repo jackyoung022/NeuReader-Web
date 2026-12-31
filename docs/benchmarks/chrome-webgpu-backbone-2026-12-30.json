@@ -1,0 +1,235 @@
+{
+  "status": "pass",
+  "kind": "neutts-backbone-full-prefix",
+  "modelInference": false,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false,
+    "features": [
+      "depth32float-stencil8",
+      "rg11b10ufloat-renderable",
+      "texture-formats-tier1",
+      "bgra8unorm-storage",
+      "texture-compression-bc",
+      "dual-source-blending",
+      "core-features-and-limits",
+      "float32-filterable",
+      "indirect-first-instance",
+      "texture-compression-astc-sliced-3d",
+      "float32-blendable",
+      "atomic-vec2u-min-max",
+      "subgroup-size-control",
+      "texture-compression-unaligned",
+      "texture-compression-astc",
+      "texture-compression-etc2",
+      "depth-clip-control",
+      "texture-compression-bc-sliced-3d",
+      "texture-formats-tier2",
+      "shader-f16",
+      "timestamp-query",
+      "clip-distances",
+      "primitive-index",
+      "texture-component-swizzle",
+      "subgroups"
+    ],
+    "maxStorageBufferBindingSize": 134217728
+  },
+  "physicalLayers": 9,
+  "scheduledLayers": 12,
+  "tokens": 8,
+  "inputKind": "controlled-token-embedding-rows",
+  "tokenIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "attentionPrecision": "f32-full-sequence-no-kv-cache",
+  "schedule": [
+    {
+      "block": 0,
+      "pass": -1
+    },
+    {
+      "block": 1,
+      "pass": -1
+    },
+    {
+      "block": 2,
+      "pass": -1
+    },
+    {
+      "block": 3,
+      "pass": -1
+    },
+    {
+      "block": 4,
+      "pass": -1
+    },
+    {
+      "block": 5,
+      "pass": -1
+    },
+    {
+      "block": 3,
+      "pass": 0
+    },
+    {
+      "block": 4,
+      "pass": 0
+    },
+    {
+      "block": 5,
+      "pass": 0
+    },
+    {
+      "block": 6,
+      "pass": -1
+    },
+    {
+      "block": 7,
+      "pass": -1
+    },
+    {
+      "block": 8,
+      "pass": -1
+    }
+  ],
+  "checkpoints": [
+    {
+      "block": 0,
+      "pass": -1,
+      "maxError": 0.0000016689300537109375,
+      "maxRef": 4.570207595825195,
+      "relativeL2": 1.6782650027036391e-7,
+      "limit": 0.0027851037979125977
+    },
+    {
+      "block": 1,
+      "pass": -1,
+      "maxError": 0.000004291534423828125,
+      "maxRef": 6.422751426696777,
+      "relativeL2": 2.2345759089896015e-7,
+      "limit": 0.003711375713348389
+    },
+    {
+      "block": 2,
+      "pass": -1,
+      "maxError": 0.000007152557373046875,
+      "maxRef": 7.982797145843506,
+      "relativeL2": 3.043595413114433e-7,
+      "limit": 0.004491398572921753
+    },
+    {
+      "block": 3,
+      "pass": -1,
+      "maxError": 0.00000762939453125,
+      "maxRef": 9.181876182556152,
+      "relativeL2": 3.5699043581035066e-7,
+      "limit": 0.005090938091278076
+    },
+    {
+      "block": 4,
+      "pass": -1,
+      "maxError": 0.00000762939453125,
+      "maxRef": 10.058277130126953,
+      "relativeL2": 3.642142862259564e-7,
+      "limit": 0.005529138565063476
+    },
+    {
+      "block": 5,
+      "pass": -1,
+      "maxError": 0.00000762939453125,
+      "maxRef": 12.250890731811523,
+      "relativeL2": 3.642035233636757e-7,
+      "limit": 0.006625445365905762
+    },
+    {
+      "block": 3,
+      "pass": 0,
+      "maxError": 0.00000762939453125,
+      "maxRef": 10.234795570373535,
+      "relativeL2": 3.7722869753317546e-7,
+      "limit": 0.005617397785186768
+    },
+    {
+      "block": 4,
+      "pass": 0,
+      "maxError": 0.00000667572021484375,
+      "maxRef": 13.512674331665039,
+      "relativeL2": 3.587981135054125e-7,
+      "limit": 0.0072563371658325194
+    },
+    {
+      "block": 5,
+      "pass": 0,
+      "maxError": 0.00000667572021484375,
+      "maxRef": 14.244845390319824,
+      "relativeL2": 3.3946994069331563e-7,
+      "limit": 0.0076224226951599125
+    },
+    {
+      "block": 6,
+      "pass": -1,
+      "maxError": 0.00000667572021484375,
+      "maxRef": 15.947535514831543,
+      "relativeL2": 3.380421786738219e-7,
+      "limit": 0.00847376775741577
+    },
+    {
+      "block": 7,
+      "pass": -1,
+      "maxError": 0.00000667572021484375,
+      "maxRef": 16.86094856262207,
+      "relativeL2": 3.439577008299188e-7,
+      "limit": 0.008930474281311036
+    },
+    {
+      "block": 8,
+      "pass": -1,
+      "maxError": 0.00000667572021484375,
+      "maxRef": 18.400264739990234,
+      "relativeL2": 3.268776122799549e-7,
+      "limit": 0.009700132369995118
+    }
+  ],
+  "projection": {
+    "maxError": 0.000003814697265625,
+    "maxRef": 6.834772109985352,
+    "relativeL2": 4.697312069736333e-7,
+    "limit": 0.0039173860549926755
+  },
+  "cpuReferenceMs": 1354.8599998950958,
+  "setupMs": 262.1049997806549,
+  "weightBytes": 32190472,
+  "activationBytes": 3985408,
+  "weightUploadCount": 112,
+  "dispatches": 135,
+  "intermediateReadbacksDuringGraph": 0,
+  "validationReadbackBytes": 200704,
+  "medianMs": 4.8450000286102295,
+  "medianReadbackMs": 4.990000009536743,
+  "trials": [
+    5.640000104904175,
+    4.8450000286102295,
+    4.764999866485596,
+    4.994999885559082,
+    4.6600000858306885
+  ],
+  "readbackTrials": [
+    4.990000009536743,
+    4.924999952316284,
+    5.059999942779541
+  ],
+  "testedAt": "2026-12-30T12:54:07.555Z",
+  "chromeProduct": "Chrome/159.0.8154.113",
+  "headless": true
+}

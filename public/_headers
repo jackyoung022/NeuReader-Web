@@ -1,0 +1,14 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+/sw.js
+  Cache-Control: no-cache
+/neutts-runtime/neutts.wasm
+  Content-Type: application/wasm
+/neutts-runtime-mt/neutts.wasm
+  Content-Type: application/wasm
+/neutts-frontend/frontend.wasm
+  Content-Type: application/wasm

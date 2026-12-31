@@ -1,0 +1,2479 @@
+{
+  "status": "pass",
+  "kind": "neutts-official-frontend-conditioned-prefill",
+  "modelInference": false,
+  "linguisticSpeech": false,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "frontendIdentity": "221943d30a6280436a0e69bd31d6c48450e44a6c1836c96537e2fc5f07d9e16b",
+  "frontendSource": "official-wasm-written-text-normalizer-make-prompt-load-voice-x-of-y",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false,
+    "features": [
+      "depth32float-stencil8",
+      "rg11b10ufloat-renderable",
+      "bgra8unorm-storage",
+      "texture-formats-tier1",
+      "texture-compression-bc",
+      "dual-source-blending",
+      "core-features-and-limits",
+      "float32-filterable",
+      "indirect-first-instance",
+      "texture-compression-astc-sliced-3d",
+      "float32-blendable",
+      "atomic-vec2u-min-max",
+      "subgroup-size-control",
+      "texture-compression-unaligned",
+      "texture-compression-astc",
+      "texture-compression-etc2",
+      "depth-clip-control",
+      "texture-compression-bc-sliced-3d",
+      "timestamp-query",
+      "texture-formats-tier2",
+      "clip-distances",
+      "shader-f16",
+      "primitive-index",
+      "texture-component-swizzle",
+      "subgroups"
+    ],
+    "maxStorageBufferBindingSize": 134217728
+  },
+  "language": "zh",
+  "voice": "mei",
+  "text": "清晨的阳光照进书房。",
+  "normalized": "qing1 chen2 de yang2 guang1 zhao4 jin4 shu1 fang2.",
+  "wordCount": 9,
+  "unitCount": 9,
+  "prefixTokens": 2,
+  "textTokens": 84,
+  "voiceTextTokens": 56,
+  "targetTokens": 28,
+  "voiceFrames": 45,
+  "voiceStreamElements": 105,
+  "prefillReferenceFrames": 44,
+  "referenceElements": 103,
+  "lastEndIndex": 102,
+  "endSlot": 1,
+  "voiceLessTokens": 87,
+  "conditionedTokens": 190,
+  "maxFrames": 128,
+  "typicalFrames": 25.68,
+  "settings": {
+    "temperature": 0.3,
+    "textGuidance": 1,
+    "voiceGuidance": 0.3,
+    "refGap": true,
+    "durationFloor": 8,
+    "eventTemperature": 1,
+    "flowSteps": 4,
+    "maxFrameCap": 375
+  },
+  "auxiliary": [
+    {
+      "language": "zh",
+      "voice": "wei",
+      "text": "清晨的阳光照进书房。",
+      "normalized": "qing1 chen2 de yang2 guang1 zhao4 jin4 shu1 fang2.",
+      "wordCount": 9,
+      "unitCount": 9,
+      "prefixTokens": 2,
+      "textTokens": 95,
+      "voiceTextTokens": 67,
+      "targetTokens": 28,
+      "voiceFrames": 43,
+      "voiceStreamElements": 107,
+      "prefillReferenceFrames": 43,
+      "referenceElements": 107,
+      "lastEndIndex": 106,
+      "endSlot": 2,
+      "voiceLessTokens": 98,
+      "conditionedTokens": 205,
+      "maxFrames": 128,
+      "typicalFrames": 25.68,
+      "settings": {
+        "temperature": 0.3,
+        "textGuidance": 1,
+        "voiceGuidance": 0.3,
+        "refGap": true,
+        "durationFloor": 8,
+        "eventTemperature": 1,
+        "flowSteps": 4,
+        "maxFrameCap": 375
+      }
+    },
+    {
+      "language": "zh",
+      "voice": "hao",
+      "text": "2026年12月30日。",
+      "normalized": "er4 ling2 er4 liu4 nian2 shi2 er4 yue4 san1 shi2 ri4.",
+      "wordCount": 11,
+      "unitCount": 11,
+      "prefixTokens": 2,
+      "textTokens": 97,
+      "voiceTextTokens": 62,
+      "targetTokens": 35,
+      "voiceFrames": 48,
+      "voiceStreamElements": 107,
+      "prefillReferenceFrames": 46,
+      "referenceElements": 104,
+      "lastEndIndex": 103,
+      "endSlot": 1,
+      "voiceLessTokens": 100,
+      "conditionedTokens": 204,
+      "maxFrames": 140,
+      "typicalFrames": 29.96,
+      "settings": {
+        "temperature": 0.3,
+        "textGuidance": 1,
+        "voiceGuidance": 0.3,
+        "refGap": true,
+        "durationFloor": 8,
+        "eventTemperature": 1,
+        "flowSteps": 4,
+        "maxFrameCap": 375
+      }
+    }
+  ],
+  "frontendMs": 160.8399999141693,
+  "cpuReferenceMs": 33920.53999996185,
+  "phaseMs": {
+    "voice-less": 95.125,
+    "reference-voice": 122.5550000667572
+  },
+  "prefillMs": 168.625,
+  "setupMs": 238.34499979019165,
+  "kvBytes": 6291456,
+  "cacheBanks": 12,
+  "capacity": 256,
+  "validation": [
+    {
+      "phase": "voice-less",
+      "position": 0,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 9.968748092651367,
+        "relativeL2": 0,
+        "limit": 0.021937496185302736
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.00000762939453125,
+          "maxRef": 104.88204193115234,
+          "relativeL2": 1.4382664481709395e-7,
+          "limit": 0.2117640838623047
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000030517578125,
+          "maxRef": 213.9530029296875,
+          "relativeL2": 6.267205703990137e-7,
+          "limit": 0.429906005859375
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.0000559687614440918,
+          "maxRef": 225.65966796875,
+          "relativeL2": 0.0000012521356042708846,
+          "limit": 0.4533193359375
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.000060424208641052246,
+          "maxRef": 235.18968200683594,
+          "relativeL2": 0.0000013139908456780414,
+          "limit": 0.47237936401367187
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.0000749826431274414,
+          "maxRef": 237.06817626953125,
+          "relativeL2": 0.000001953575275029085,
+          "limit": 0.4761363525390625
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00018024444580078125,
+          "maxRef": 239.76202392578125,
+          "relativeL2": 0.0000027411910940399005,
+          "limit": 0.4815240478515625
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00018095970153808594,
+          "maxRef": 249.11627197265625,
+          "relativeL2": 0.000002525430648774457,
+          "limit": 0.5002325439453125
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00014734268188476562,
+          "maxRef": 250.94874572753906,
+          "relativeL2": 0.000002601361352891923,
+          "limit": 0.5038974914550781
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00012540817260742188,
+          "maxRef": 246.13438415527344,
+          "relativeL2": 0.0000020916888045189143,
+          "limit": 0.4942687683105469
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00008392333984375,
+          "maxRef": 247.7970428466797,
+          "relativeL2": 0.000001977305003201919,
+          "limit": 0.4975940856933594
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00007021427154541016,
+          "maxRef": 248.95323181152344,
+          "relativeL2": 0.0000019914467045159584,
+          "limit": 0.49990646362304686
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00011229515075683594,
+          "maxRef": 246.58294677734375,
+          "relativeL2": 0.0000021763642610413097,
+          "limit": 0.4951658935546875
+        }
+      ],
+      "projection": {
+        "maxError": 0.00009398162364959717,
+        "maxRef": 12.09483814239502,
+        "relativeL2": 0.000011487185695845159,
+        "limit": 0.02618967628479004
+      },
+      "eventLogits": {
+        "maxError": 0.00008440017700195312,
+        "maxRef": 13.423860549926758,
+        "relativeL2": 0.0000022710246175550346,
+        "limit": 0.028847721099853518
+      }
+    },
+    {
+      "phase": "voice-less",
+      "position": 16,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 5.9882707595825195,
+        "relativeL2": 0,
+        "limit": 0.01397654151916504
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.000007733702659606934,
+          "maxRef": 7.534934997558594,
+          "relativeL2": 0.0000011617225779018894,
+          "limit": 0.017069869995117188
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.00010609626770019531,
+          "maxRef": 8.1973295211792,
+          "relativeL2": 0.000015848036875004553,
+          "limit": 0.0183946590423584
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.0001309812068939209,
+          "maxRef": 7.891335964202881,
+          "relativeL2": 0.000020535311385399157,
+          "limit": 0.017782671928405762
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.0011096000671386719,
+          "maxRef": 8.258988380432129,
+          "relativeL2": 0.000043868248697077344,
+          "limit": 0.01851797676086426
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.0004949569702148438,
+          "maxRef": 13.374383926391602,
+          "relativeL2": 0.000038878704088741896,
+          "limit": 0.028748767852783203
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.0005156993865966797,
+          "maxRef": 13.011454582214355,
+          "relativeL2": 0.000051892926396111065,
+          "limit": 0.028022909164428712
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.0005391836166381836,
+          "maxRef": 13.337364196777344,
+          "relativeL2": 0.000049386462914139276,
+          "limit": 0.02867472839355469
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.0005602836608886719,
+          "maxRef": 17.44182777404785,
+          "relativeL2": 0.000043642424900421623,
+          "limit": 0.0368836555480957
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00038561224937438965,
+          "maxRef": 15.455644607543945,
+          "relativeL2": 0.00003899453581120357,
+          "limit": 0.03291128921508789
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0003495216369628906,
+          "maxRef": 17.245546340942383,
+          "relativeL2": 0.000034633290224257115,
+          "limit": 0.03649109268188477
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.0003103017807006836,
+          "maxRef": 21.39413833618164,
+          "relativeL2": 0.000027942019745699438,
+          "limit": 0.044788276672363285
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00039577484130859375,
+          "maxRef": 29.324905395507812,
+          "relativeL2": 0.000024803620217487604,
+          "limit": 0.060649810791015626
+        }
+      ],
+      "projection": {
+        "maxError": 0.0005459785461425781,
+        "maxRef": 12.23637580871582,
+        "relativeL2": 0.00004720550282712711,
+        "limit": 0.02647275161743164
+      },
+      "eventLogits": {
+        "maxError": 0.0002269744873046875,
+        "maxRef": 11.7958402633667,
+        "relativeL2": 0.000009333789356534238,
+        "limit": 0.0255916805267334
+      }
+    },
+    {
+      "phase": "voice-less",
+      "position": 32,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 5.9882707595825195,
+        "relativeL2": 0,
+        "limit": 0.01397654151916504
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.00001576542854309082,
+          "maxRef": 7.501377105712891,
+          "relativeL2": 0.0000015571267947831483,
+          "limit": 0.01700275421142578
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.0000388026237487793,
+          "maxRef": 8.122377395629883,
+          "relativeL2": 0.000008856589739031194,
+          "limit": 0.018244754791259764
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00008487701416015625,
+          "maxRef": 7.787667751312256,
+          "relativeL2": 0.000015202411550727587,
+          "limit": 0.017575335502624512
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00016546249389648438,
+          "maxRef": 8.34052848815918,
+          "relativeL2": 0.000026959446008142078,
+          "limit": 0.01868105697631836
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00030803680419921875,
+          "maxRef": 14.516357421875,
+          "relativeL2": 0.00004156000700819956,
+          "limit": 0.03103271484375
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.0003867596387863159,
+          "maxRef": 14.706220626831055,
+          "relativeL2": 0.00005589260780982917,
+          "limit": 0.03141244125366211
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00035816431045532227,
+          "maxRef": 15.490070343017578,
+          "relativeL2": 0.00005383388207949611,
+          "limit": 0.03298014068603516
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.0005578994750976562,
+          "maxRef": 19.937278747558594,
+          "relativeL2": 0.000053459593795017114,
+          "limit": 0.04187455749511719
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00038909912109375,
+          "maxRef": 17.486642837524414,
+          "relativeL2": 0.00004412703698871692,
+          "limit": 0.03697328567504883
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0005292892456054688,
+          "maxRef": 18.90972900390625,
+          "relativeL2": 0.00004068318474789208,
+          "limit": 0.0398194580078125
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.0005664825439453125,
+          "maxRef": 23.561742782592773,
+          "relativeL2": 0.00003294553259811079,
+          "limit": 0.049123485565185546
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.0006103515625,
+          "maxRef": 30.605361938476562,
+          "relativeL2": 0.000029897474237899763,
+          "limit": 0.06321072387695313
+        }
+      ],
+      "projection": {
+        "maxError": 0.000850677490234375,
+        "maxRef": 10.991246223449707,
+        "relativeL2": 0.000049689985775012974,
+        "limit": 0.023982492446899414
+      },
+      "eventLogits": {
+        "maxError": 0.00035953521728515625,
+        "maxRef": 12.149717330932617,
+        "relativeL2": 0.000011359466315295377,
+        "limit": 0.026299434661865236
+      }
+    },
+    {
+      "phase": "voice-less",
+      "position": 48,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 5.9882707595825195,
+        "relativeL2": 0,
+        "limit": 0.01397654151916504
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.0000133514404296875,
+          "maxRef": 7.416938781738281,
+          "relativeL2": 0.0000015816766139839897,
+          "limit": 0.016833877563476565
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000043720006942749023,
+          "maxRef": 8.202591896057129,
+          "relativeL2": 0.000006161974860791551,
+          "limit": 0.018405183792114258
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00009334087371826172,
+          "maxRef": 7.77940559387207,
+          "relativeL2": 0.000012985469809502545,
+          "limit": 0.01755881118774414
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00010007619857788086,
+          "maxRef": 9.05227279663086,
+          "relativeL2": 0.000019555065547424003,
+          "limit": 0.02010454559326172
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.0010428428649902344,
+          "maxRef": 12.455713272094727,
+          "relativeL2": 0.000029397057934044233,
+          "limit": 0.026911426544189453
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.0011029243469238281,
+          "maxRef": 12.957831382751465,
+          "relativeL2": 0.00005798136001491024,
+          "limit": 0.02791566276550293
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.0008678436279296875,
+          "maxRef": 12.863871574401855,
+          "relativeL2": 0.00005545702457184589,
+          "limit": 0.02772774314880371
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.000911712646484375,
+          "maxRef": 17.555513381958008,
+          "relativeL2": 0.00005019566573238031,
+          "limit": 0.03711102676391602
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.0007538795471191406,
+          "maxRef": 15.422412872314453,
+          "relativeL2": 0.00004099049723559492,
+          "limit": 0.03284482574462891
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0007429122924804688,
+          "maxRef": 17.188095092773438,
+          "relativeL2": 0.000037678836865717824,
+          "limit": 0.03637619018554688
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.0006749629974365234,
+          "maxRef": 21.10463523864746,
+          "relativeL2": 0.00003036370230508084,
+          "limit": 0.04420927047729492
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.0007560253143310547,
+          "maxRef": 28.738903045654297,
+          "relativeL2": 0.0000281091059320835,
+          "limit": 0.059477806091308594
+        }
+      ],
+      "projection": {
+        "maxError": 0.00067138671875,
+        "maxRef": 11.066904067993164,
+        "relativeL2": 0.00004577635106018431,
+        "limit": 0.02413380813598633
+      },
+      "eventLogits": {
+        "maxError": 0.0003840923309326172,
+        "maxRef": 10.780352592468262,
+        "relativeL2": 0.000010399246680113217,
+        "limit": 0.023560705184936526
+      }
+    },
+    {
+      "phase": "voice-less",
+      "position": 64,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 5.9882707595825195,
+        "relativeL2": 0,
+        "limit": 0.01397654151916504
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.00001800060272216797,
+          "maxRef": 7.281895637512207,
+          "relativeL2": 0.000002151063103066529,
+          "limit": 0.016563791275024414
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.00005066394805908203,
+          "maxRef": 7.660898685455322,
+          "relativeL2": 0.000009666370437440791,
+          "limit": 0.017321797370910646
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00011512637138366699,
+          "maxRef": 7.048032283782959,
+          "relativeL2": 0.00002025764573680816,
+          "limit": 0.016096064567565918
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.0001571178436279297,
+          "maxRef": 7.399563789367676,
+          "relativeL2": 0.00003106834201389728,
+          "limit": 0.016799127578735352
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00035122036933898926,
+          "maxRef": 13.580282211303711,
+          "relativeL2": 0.00003511782475579664,
+          "limit": 0.02916056442260742
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00031185150146484375,
+          "maxRef": 13.573143005371094,
+          "relativeL2": 0.00003455421080053062,
+          "limit": 0.02914628601074219
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.0002918243408203125,
+          "maxRef": 14.213054656982422,
+          "relativeL2": 0.00003345082068404613,
+          "limit": 0.030426109313964844
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00034999847412109375,
+          "maxRef": 18.716140747070312,
+          "relativeL2": 0.00003399290581065749,
+          "limit": 0.039432281494140624
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.000278472900390625,
+          "maxRef": 16.212438583374023,
+          "relativeL2": 0.000029423945039057388,
+          "limit": 0.034424877166748045
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00023490190505981445,
+          "maxRef": 17.601665496826172,
+          "relativeL2": 0.00002766671896396407,
+          "limit": 0.03720333099365235
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00032138824462890625,
+          "maxRef": 21.825275421142578,
+          "relativeL2": 0.00002244164797078404,
+          "limit": 0.045650550842285156
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.000335693359375,
+          "maxRef": 28.816879272460938,
+          "relativeL2": 0.000021092816865024143,
+          "limit": 0.059633758544921874
+        }
+      ],
+      "projection": {
+        "maxError": 0.0002720057964324951,
+        "maxRef": 12.266146659851074,
+        "relativeL2": 0.000036126480635566373,
+        "limit": 0.02653229331970215
+      },
+      "eventLogits": {
+        "maxError": 0.0002307891845703125,
+        "maxRef": 11.525178909301758,
+        "relativeL2": 0.000007395289918081928,
+        "limit": 0.025050357818603517
+      }
+    },
+    {
+      "phase": "voice-less",
+      "position": 80,
+      "tokens": 4,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 5.9882707595825195,
+        "relativeL2": 0,
+        "limit": 0.01397654151916504
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.0000027418136596679688,
+          "maxRef": 7.067111015319824,
+          "relativeL2": 5.676561081507849e-7,
+          "limit": 0.016134222030639647
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.0000032782554626464844,
+          "maxRef": 7.608206272125244,
+          "relativeL2": 8.628291504397177e-7,
+          "limit": 0.01721641254425049
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00003361701965332031,
+          "maxRef": 7.104129314422607,
+          "relativeL2": 0.0000066765837023699485,
+          "limit": 0.016208258628845215
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00009769201278686523,
+          "maxRef": 7.209784984588623,
+          "relativeL2": 0.00002338317905305389,
+          "limit": 0.016419569969177247
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.0001513361930847168,
+          "maxRef": 11.416609764099121,
+          "relativeL2": 0.00003025024737100625,
+          "limit": 0.024833219528198242
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.0001713484525680542,
+          "maxRef": 11.521011352539062,
+          "relativeL2": 0.000028857984017800692,
+          "limit": 0.025042022705078125
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.0001659393310546875,
+          "maxRef": 11.886849403381348,
+          "relativeL2": 0.000028354387510142586,
+          "limit": 0.025773698806762696
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00021266937255859375,
+          "maxRef": 16.452878952026367,
+          "relativeL2": 0.00002655034293295231,
+          "limit": 0.03490575790405274
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.0001627206802368164,
+          "maxRef": 13.969478607177734,
+          "relativeL2": 0.00002379863623316924,
+          "limit": 0.02993895721435547
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00014293193817138672,
+          "maxRef": 15.177906036376953,
+          "relativeL2": 0.000023256817823225386,
+          "limit": 0.032355812072753905
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00014126300811767578,
+          "maxRef": 19.470706939697266,
+          "relativeL2": 0.000018364750606435804,
+          "limit": 0.04094141387939453
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.0001544952392578125,
+          "maxRef": 26.238874435424805,
+          "relativeL2": 0.00001724603151434853,
+          "limit": 0.05447774887084961
+        }
+      ],
+      "projection": {
+        "maxError": 0.00010505318641662598,
+        "maxRef": 10.37516975402832,
+        "relativeL2": 0.000026058358359439766,
+        "limit": 0.02275033950805664
+      },
+      "eventLogits": {
+        "maxError": 0.0002593994140625,
+        "maxRef": 10.873242378234863,
+        "relativeL2": 0.000005376517590748888,
+        "limit": 0.023746484756469725
+      }
+    },
+    {
+      "phase": "voice-less",
+      "position": 84,
+      "tokens": 1,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 3.2519469261169434,
+        "relativeL2": 0,
+        "limit": 0.008503893852233886
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 8.344650268554688e-7,
+          "maxRef": 2.8960022926330566,
+          "relativeL2": 5.125330622716962e-7,
+          "limit": 0.007792004585266113
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000025510787963867188,
+          "maxRef": 2.705565929412842,
+          "relativeL2": 0.000014395633669644407,
+          "limit": 0.007411131858825684
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00002524256706237793,
+          "maxRef": 4.9058756828308105,
+          "relativeL2": 0.000009112826390730464,
+          "limit": 0.011811751365661621
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.0000578761100769043,
+          "maxRef": 5.731937885284424,
+          "relativeL2": 0.000020003858101314233,
+          "limit": 0.013463875770568848
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.000087738037109375,
+          "maxRef": 7.295473098754883,
+          "relativeL2": 0.000031633044351987686,
+          "limit": 0.016590946197509764
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00008845329284667969,
+          "maxRef": 7.721823692321777,
+          "relativeL2": 0.000026794978056123055,
+          "limit": 0.017443647384643556
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00008100271224975586,
+          "maxRef": 7.11795711517334,
+          "relativeL2": 0.00002460845442224043,
+          "limit": 0.01623591423034668
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00008983910083770752,
+          "maxRef": 9.907527923583984,
+          "relativeL2": 0.000023387136596381983,
+          "limit": 0.021815055847167968
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00007700920104980469,
+          "maxRef": 8.69019603729248,
+          "relativeL2": 0.000022412406711484652,
+          "limit": 0.019380392074584963
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00008845329284667969,
+          "maxRef": 10.095279693603516,
+          "relativeL2": 0.00002162750572123083,
+          "limit": 0.022190559387207032
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.000081673264503479,
+          "maxRef": 14.916316986083984,
+          "relativeL2": 0.00001632174456307342,
+          "limit": 0.03183263397216797
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00009465217590332031,
+          "maxRef": 21.51639747619629,
+          "relativeL2": 0.00001553121434894767,
+          "limit": 0.04503279495239258
+        }
+      ],
+      "projection": {
+        "maxError": 0.00010762736201286316,
+        "maxRef": 3.911681652069092,
+        "relativeL2": 0.00003270014140545048,
+        "limit": 0.009823363304138183
+      },
+      "eventLogits": {
+        "maxError": 0.00007140636444091797,
+        "maxRef": 8.95132064819336,
+        "relativeL2": 0.000006135117310188739,
+        "limit": 0.01990264129638672
+      }
+    },
+    {
+      "phase": "voice-less",
+      "position": 85,
+      "tokens": 1,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 3.3220529556274414,
+        "relativeL2": 0,
+        "limit": 0.008644105911254883
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.0000133514404296875,
+          "maxRef": 3.158329486846924,
+          "relativeL2": 0.000005829428217450305,
+          "limit": 0.008316658973693847
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000016689300537109375,
+          "maxRef": 3.5567140579223633,
+          "relativeL2": 0.000009346373875797868,
+          "limit": 0.009113428115844726
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00004673004150390625,
+          "maxRef": 4.684521675109863,
+          "relativeL2": 0.00001248202516257396,
+          "limit": 0.011369043350219727
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00005054473876953125,
+          "maxRef": 5.901081562042236,
+          "relativeL2": 0.000015925977072739612,
+          "limit": 0.013802163124084473
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00016605854034423828,
+          "maxRef": 8.92059326171875,
+          "relativeL2": 0.00003870694335094853,
+          "limit": 0.019841186523437502
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00014972686767578125,
+          "maxRef": 8.70195198059082,
+          "relativeL2": 0.000031987822237773254,
+          "limit": 0.01940390396118164
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00015735626220703125,
+          "maxRef": 8.542229652404785,
+          "relativeL2": 0.00003080367210792915,
+          "limit": 0.01908445930480957
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00017070770263671875,
+          "maxRef": 11.992834091186523,
+          "relativeL2": 0.00003416663565878217,
+          "limit": 0.025985668182373047
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.0001544952392578125,
+          "maxRef": 10.31375789642334,
+          "relativeL2": 0.00002707976703099353,
+          "limit": 0.02262751579284668
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0001068115234375,
+          "maxRef": 11.052153587341309,
+          "relativeL2": 0.0000292790261067004,
+          "limit": 0.024104307174682617
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00011897087097167969,
+          "maxRef": 14.212299346923828,
+          "relativeL2": 0.00002418687472606526,
+          "limit": 0.030424598693847657
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00011309981346130371,
+          "maxRef": 19.283849716186523,
+          "relativeL2": 0.00002228921660854818,
+          "limit": 0.040567699432373046
+        }
+      ],
+      "projection": {
+        "maxError": 0.00018548965454101562,
+        "maxRef": 5.795779705047607,
+        "relativeL2": 0.00003770485068330988,
+        "limit": 0.013591559410095214
+      },
+      "eventLogits": {
+        "maxError": 0.00021314620971679688,
+        "maxRef": 8.823097229003906,
+        "relativeL2": 0.000013028660226163616,
+        "limit": 0.019646194458007814
+      }
+    },
+    {
+      "phase": "voice-less",
+      "position": 86,
+      "tokens": 1,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 10.839018821716309,
+        "relativeL2": 0,
+        "limit": 0.02367803764343262
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.00000286102294921875,
+          "maxRef": 9.497371673583984,
+          "relativeL2": 4.0823833704234965e-7,
+          "limit": 0.020994743347167968
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000033855438232421875,
+          "maxRef": 7.596014976501465,
+          "relativeL2": 0.000004540289803363541,
+          "limit": 0.01719202995300293
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.000029206275939941406,
+          "maxRef": 6.323111057281494,
+          "relativeL2": 0.000011361344472121727,
+          "limit": 0.014646222114562988
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00003719329833984375,
+          "maxRef": 5.727089881896973,
+          "relativeL2": 0.000016893467146135362,
+          "limit": 0.013454179763793945
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.000048488378524780273,
+          "maxRef": 5.281339168548584,
+          "relativeL2": 0.00002254995085693864,
+          "limit": 0.012562678337097169
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00004178285598754883,
+          "maxRef": 5.425364017486572,
+          "relativeL2": 0.00001767626173938866,
+          "limit": 0.012850728034973145
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00007009506225585938,
+          "maxRef": 5.514529705047607,
+          "relativeL2": 0.000017942260788711015,
+          "limit": 0.013029059410095216
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00006723403930664062,
+          "maxRef": 5.142888069152832,
+          "relativeL2": 0.000025280139892072842,
+          "limit": 0.012285776138305664
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.0000476837158203125,
+          "maxRef": 5.5335917472839355,
+          "relativeL2": 0.000015974809596022478,
+          "limit": 0.01306718349456787
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00008498132228851318,
+          "maxRef": 5.94731330871582,
+          "relativeL2": 0.000025344107912103834,
+          "limit": 0.01389462661743164
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00009191036224365234,
+          "maxRef": 7.909946441650391,
+          "relativeL2": 0.000022254708831743363,
+          "limit": 0.01781989288330078
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00011539459228515625,
+          "maxRef": 26.163978576660156,
+          "relativeL2": 0.000015208339578833945,
+          "limit": 0.05432795715332031
+        }
+      ],
+      "projection": {
+        "maxError": 0.00007605552673339844,
+        "maxRef": 9.290946960449219,
+        "relativeL2": 0.000012533274923187372,
+        "limit": 0.020581893920898438
+      },
+      "eventLogits": {
+        "maxError": 0.000091552734375,
+        "maxRef": 17.128463745117188,
+        "relativeL2": 0.000003648014245302515,
+        "limit": 0.036256927490234375
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 87,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 4.76837158203125e-7,
+        "maxRef": 10.266793251037598,
+        "relativeL2": 6.803785695043312e-8,
+        "limit": 0.022533586502075195
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.00014901161193847656,
+          "maxRef": 9.522985458374023,
+          "relativeL2": 0.000009300967867683556,
+          "limit": 0.021045970916748046
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.00011420249938964844,
+          "maxRef": 9.333638191223145,
+          "relativeL2": 0.000013441984382595398,
+          "limit": 0.020667276382446288
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00012564659118652344,
+          "maxRef": 9.096161842346191,
+          "relativeL2": 0.00001770148974495576,
+          "limit": 0.020192323684692384
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00008738040924072266,
+          "maxRef": 8.890589714050293,
+          "relativeL2": 0.000021254372722251683,
+          "limit": 0.019781179428100586
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00018018484115600586,
+          "maxRef": 9.028860092163086,
+          "relativeL2": 0.0000341520337953549,
+          "limit": 0.020057720184326173
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00020122528076171875,
+          "maxRef": 9.454413414001465,
+          "relativeL2": 0.000034493608449086494,
+          "limit": 0.02090882682800293
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.0002022385597229004,
+          "maxRef": 9.392098426818848,
+          "relativeL2": 0.000033723931348050516,
+          "limit": 0.020784196853637697
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00018143653869628906,
+          "maxRef": 9.411748886108398,
+          "relativeL2": 0.00003611459148133477,
+          "limit": 0.020823497772216797
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00019186735153198242,
+          "maxRef": 9.524112701416016,
+          "relativeL2": 0.000029757283217670656,
+          "limit": 0.021048225402832032
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00022792816162109375,
+          "maxRef": 11.578798294067383,
+          "relativeL2": 0.00003235473893729805,
+          "limit": 0.025157596588134767
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.0002765655517578125,
+          "maxRef": 13.534791946411133,
+          "relativeL2": 0.00003444506863912734,
+          "limit": 0.029069583892822267
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.000244140625,
+          "maxRef": 20.001047134399414,
+          "relativeL2": 0.0000340990127669044,
+          "limit": 0.04200209426879883
+        }
+      ],
+      "projection": {
+        "maxError": 0.0006494522094726562,
+        "maxRef": 30.803417205810547,
+        "relativeL2": 0.00003554086408182667,
+        "limit": 0.0636068344116211
+      },
+      "eventLogits": {
+        "maxError": 0.0006400346755981445,
+        "maxRef": 41.43769454956055,
+        "relativeL2": 0.000012574014471525622,
+        "limit": 0.0848753890991211
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 103,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 7.152557373046875e-7,
+        "maxRef": 10.292278289794922,
+        "relativeL2": 5.603480609936704e-8,
+        "limit": 0.022584556579589844
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.000022351741790771484,
+          "maxRef": 9.53983211517334,
+          "relativeL2": 0.000004665803360641644,
+          "limit": 0.02107966423034668
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000029608607292175293,
+          "maxRef": 9.439404487609863,
+          "relativeL2": 0.000010096665954601287,
+          "limit": 0.020878808975219727
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00006514787673950195,
+          "maxRef": 9.067455291748047,
+          "relativeL2": 0.00001990780623680339,
+          "limit": 0.020134910583496094
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00008392333984375,
+          "maxRef": 8.907638549804688,
+          "relativeL2": 0.00002768371735170779,
+          "limit": 0.019815277099609375
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00018727779388427734,
+          "maxRef": 9.2322998046875,
+          "relativeL2": 0.000041796577152438266,
+          "limit": 0.020464599609375002
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00019866228103637695,
+          "maxRef": 9.83480167388916,
+          "relativeL2": 0.00004785883205399575,
+          "limit": 0.02166960334777832
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00018846988677978516,
+          "maxRef": 9.790567398071289,
+          "relativeL2": 0.00004714733673381663,
+          "limit": 0.021581134796142577
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.000178605318069458,
+          "maxRef": 9.847833633422852,
+          "relativeL2": 0.000045696229700015374,
+          "limit": 0.021695667266845704
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00018161535263061523,
+          "maxRef": 10.00385856628418,
+          "relativeL2": 0.00003960927920821112,
+          "limit": 0.02200771713256836
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00020074844360351562,
+          "maxRef": 10.653124809265137,
+          "relativeL2": 0.000041476514573304784,
+          "limit": 0.023306249618530273
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.000255584716796875,
+          "maxRef": 12.996397018432617,
+          "relativeL2": 0.00004885657057755243,
+          "limit": 0.027992794036865234
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.000507354736328125,
+          "maxRef": 15.90501594543457,
+          "relativeL2": 0.00004726106439165838,
+          "limit": 0.03381003189086914
+        }
+      ],
+      "projection": {
+        "maxError": 0.0006990432739257812,
+        "maxRef": 21.269302368164062,
+        "relativeL2": 0.000045698994141392494,
+        "limit": 0.044538604736328126
+      },
+      "eventLogits": {
+        "maxError": 0.0008952617645263672,
+        "maxRef": 54.60573196411133,
+        "relativeL2": 0.00001903255763003557,
+        "limit": 0.11121146392822266
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 119,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 4.76837158203125e-7,
+        "maxRef": 10.061113357543945,
+        "relativeL2": 6.964473657088817e-8,
+        "limit": 0.02212222671508789
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.00014847517013549805,
+          "maxRef": 9.123149871826172,
+          "relativeL2": 0.000022003162408433774,
+          "limit": 0.020246299743652343
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.00016289949417114258,
+          "maxRef": 8.9720458984375,
+          "relativeL2": 0.000024165489865578572,
+          "limit": 0.019944091796875
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.0001287311315536499,
+          "maxRef": 8.749456405639648,
+          "relativeL2": 0.0000347878363680884,
+          "limit": 0.019498912811279297
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00012220442295074463,
+          "maxRef": 8.558476448059082,
+          "relativeL2": 0.00003565513936021332,
+          "limit": 0.019116952896118165
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.0004563629627227783,
+          "maxRef": 9.059682846069336,
+          "relativeL2": 0.00006607915655783418,
+          "limit": 0.020119365692138673
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.000719025731086731,
+          "maxRef": 9.589570999145508,
+          "relativeL2": 0.00007747423297929982,
+          "limit": 0.021179141998291014
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.0007434189319610596,
+          "maxRef": 9.482039451599121,
+          "relativeL2": 0.00007713455069168795,
+          "limit": 0.020964078903198242
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.0006467550992965698,
+          "maxRef": 9.521449089050293,
+          "relativeL2": 0.00007306301004983966,
+          "limit": 0.021042898178100587
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.0004961490631103516,
+          "maxRef": 9.745808601379395,
+          "relativeL2": 0.00006103188656761745,
+          "limit": 0.02149161720275879
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0005379170179367065,
+          "maxRef": 10.391799926757812,
+          "relativeL2": 0.00006387879483380479,
+          "limit": 0.022783599853515624
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.0005646944046020508,
+          "maxRef": 11.868959426879883,
+          "relativeL2": 0.000074159111740073,
+          "limit": 0.025737918853759766
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.0006761550903320312,
+          "maxRef": 13.023324966430664,
+          "relativeL2": 0.0000754869436724795,
+          "limit": 0.02804664993286133
+        }
+      ],
+      "projection": {
+        "maxError": 0.0026950836181640625,
+        "maxRef": 18.138916015625,
+        "relativeL2": 0.00007792854344503492,
+        "limit": 0.03827783203125
+      },
+      "eventLogits": {
+        "maxError": 0.0010776519775390625,
+        "maxRef": 34.693016052246094,
+        "relativeL2": 0.00003157152108209835,
+        "limit": 0.0713860321044922
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 135,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 4.172325134277344e-7,
+        "maxRef": 10.36046028137207,
+        "relativeL2": 5.4873658036966816e-8,
+        "limit": 0.02272092056274414
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.0000117570161819458,
+          "maxRef": 9.551949501037598,
+          "relativeL2": 0.000003215343145170773,
+          "limit": 0.021103899002075197
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000034689903259277344,
+          "maxRef": 9.42961311340332,
+          "relativeL2": 0.000008125249287825708,
+          "limit": 0.02085922622680664
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.000057220458984375,
+          "maxRef": 9.03343391418457,
+          "relativeL2": 0.000013902681024979094,
+          "limit": 0.020066867828369143
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.0000565648078918457,
+          "maxRef": 8.88644027709961,
+          "relativeL2": 0.000021547372601259002,
+          "limit": 0.01977288055419922
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00011799484491348267,
+          "maxRef": 9.329072952270508,
+          "relativeL2": 0.00003400204528910964,
+          "limit": 0.020658145904541018
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00021138787269592285,
+          "maxRef": 9.91393756866455,
+          "relativeL2": 0.00005647349627629726,
+          "limit": 0.021827875137329103
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.0002034604549407959,
+          "maxRef": 9.718023300170898,
+          "relativeL2": 0.000055985220295245486,
+          "limit": 0.021436046600341797
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00023174285888671875,
+          "maxRef": 9.740741729736328,
+          "relativeL2": 0.000055521608639777506,
+          "limit": 0.021481483459472657
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00017714500427246094,
+          "maxRef": 9.968717575073242,
+          "relativeL2": 0.00004302667249028396,
+          "limit": 0.021937435150146484
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00021409988403320312,
+          "maxRef": 10.815655708312988,
+          "relativeL2": 0.00004635581118698655,
+          "limit": 0.023631311416625975
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00023132562637329102,
+          "maxRef": 11.94875717163086,
+          "relativeL2": 0.000056664672128549206,
+          "limit": 0.025897514343261718
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00048160552978515625,
+          "maxRef": 14.70653247833252,
+          "relativeL2": 0.000057514867817189676,
+          "limit": 0.031413064956665036
+        }
+      ],
+      "projection": {
+        "maxError": 0.0013179779052734375,
+        "maxRef": 22.485342025756836,
+        "relativeL2": 0.00005579698391088019,
+        "limit": 0.046970684051513674
+      },
+      "eventLogits": {
+        "maxError": 0.0009431838989257812,
+        "maxRef": 36.98744583129883,
+        "relativeL2": 0.000022883822024151355,
+        "limit": 0.07597489166259766
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 151,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 4.76837158203125e-7,
+        "maxRef": 10.330294609069824,
+        "relativeL2": 5.2026136322540534e-8,
+        "limit": 0.02266058921813965
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.00003993511199951172,
+          "maxRef": 9.357087135314941,
+          "relativeL2": 0.000003856394241063627,
+          "limit": 0.020714174270629885
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000030994415283203125,
+          "maxRef": 9.451684951782227,
+          "relativeL2": 0.000006826073844323334,
+          "limit": 0.020903369903564454
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00004026293754577637,
+          "maxRef": 9.163715362548828,
+          "relativeL2": 0.000013507692490560974,
+          "limit": 0.020327430725097656
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.0001093447208404541,
+          "maxRef": 8.971073150634766,
+          "relativeL2": 0.000020859095636396827,
+          "limit": 0.01994214630126953
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00026863813400268555,
+          "maxRef": 9.524308204650879,
+          "relativeL2": 0.000043250966569626584,
+          "limit": 0.02104861640930176
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.0003383159637451172,
+          "maxRef": 9.926984786987305,
+          "relativeL2": 0.00006135301704032437,
+          "limit": 0.02185396957397461
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00027823448181152344,
+          "maxRef": 9.803149223327637,
+          "relativeL2": 0.0000632799499599474,
+          "limit": 0.021606298446655275
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00022487342357635498,
+          "maxRef": 9.942553520202637,
+          "relativeL2": 0.00006615643757053597,
+          "limit": 0.021885107040405274
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.0002608299255371094,
+          "maxRef": 10.059651374816895,
+          "relativeL2": 0.00005255967481799674,
+          "limit": 0.02211930274963379
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0002785921096801758,
+          "maxRef": 10.679943084716797,
+          "relativeL2": 0.00005917039262751918,
+          "limit": 0.023359886169433595
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.0003440380096435547,
+          "maxRef": 12.259051322937012,
+          "relativeL2": 0.0000677546952883711,
+          "limit": 0.026518102645874023
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.0009555816650390625,
+          "maxRef": 17.480375289916992,
+          "relativeL2": 0.0000664960873663845,
+          "limit": 0.03696075057983399
+        }
+      ],
+      "projection": {
+        "maxError": 0.000850677490234375,
+        "maxRef": 23.03326988220215,
+        "relativeL2": 0.00006660650915360521,
+        "limit": 0.048066539764404295
+      },
+      "eventLogits": {
+        "maxError": 0.001773834228515625,
+        "maxRef": 45.07748031616211,
+        "relativeL2": 0.000027374564214882842,
+        "limit": 0.09215496063232421
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 167,
+      "tokens": 16,
+      "embedding": {
+        "maxError": 7.152557373046875e-7,
+        "maxRef": 10.305330276489258,
+        "relativeL2": 5.925086796066557e-8,
+        "limit": 0.022610660552978515
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.0000209808349609375,
+          "maxRef": 9.463546752929688,
+          "relativeL2": 0.000004568760175415083,
+          "limit": 0.020927093505859376
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.00005412101745605469,
+          "maxRef": 9.432422637939453,
+          "relativeL2": 0.000010390963702530146,
+          "limit": 0.020864845275878906
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.00006663799285888672,
+          "maxRef": 9.110344886779785,
+          "relativeL2": 0.000018683863358988065,
+          "limit": 0.02022068977355957
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00009436905384063721,
+          "maxRef": 9.019542694091797,
+          "relativeL2": 0.000022956843864737787,
+          "limit": 0.020039085388183595
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00012046098709106445,
+          "maxRef": 9.362944602966309,
+          "relativeL2": 0.000034028170396740324,
+          "limit": 0.02072588920593262
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.0002777576446533203,
+          "maxRef": 10.099225997924805,
+          "relativeL2": 0.00005981447904001766,
+          "limit": 0.02219845199584961
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00020450353622436523,
+          "maxRef": 10.041681289672852,
+          "relativeL2": 0.000058428949108253846,
+          "limit": 0.022083362579345702
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00022840499877929688,
+          "maxRef": 10.01502799987793,
+          "relativeL2": 0.000059170110163789235,
+          "limit": 0.02203005599975586
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00022220611572265625,
+          "maxRef": 10.305947303771973,
+          "relativeL2": 0.0000432364965734251,
+          "limit": 0.022611894607543946
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0002455711364746094,
+          "maxRef": 10.769081115722656,
+          "relativeL2": 0.00004620071297533721,
+          "limit": 0.023538162231445312
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00030422210693359375,
+          "maxRef": 12.043904304504395,
+          "relativeL2": 0.00005580949634384853,
+          "limit": 0.02608780860900879
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00038242340087890625,
+          "maxRef": 15.203113555908203,
+          "relativeL2": 0.00004965320195065219,
+          "limit": 0.032406227111816406
+        }
+      ],
+      "projection": {
+        "maxError": 0.0007162094116210938,
+        "maxRef": 20.4390869140625,
+        "relativeL2": 0.00004691201671129598,
+        "limit": 0.042878173828125
+      },
+      "eventLogits": {
+        "maxError": 0.0010128021240234375,
+        "maxRef": 51.53114318847656,
+        "relativeL2": 0.000018251783138260277,
+        "limit": 0.10506228637695313
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 183,
+      "tokens": 4,
+      "embedding": {
+        "maxError": 4.76837158203125e-7,
+        "maxRef": 10.093400001525879,
+        "relativeL2": 5.0051741521888e-8,
+        "limit": 0.02218680000305176
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.00000762939453125,
+          "maxRef": 9.01955509185791,
+          "relativeL2": 0.000001241360079118484,
+          "limit": 0.02003911018371582
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.0000152587890625,
+          "maxRef": 8.979727745056152,
+          "relativeL2": 0.000004210851781790609,
+          "limit": 0.019959455490112306
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.000028811395168304443,
+          "maxRef": 8.618963241577148,
+          "relativeL2": 0.000011987676005943666,
+          "limit": 0.019237926483154297
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00004042685031890869,
+          "maxRef": 8.64553165435791,
+          "relativeL2": 0.00001783375317791473,
+          "limit": 0.01929106330871582
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00009527802467346191,
+          "maxRef": 8.87487506866455,
+          "relativeL2": 0.000032376215999391865,
+          "limit": 0.019749750137329103
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.0000705420970916748,
+          "maxRef": 9.50009822845459,
+          "relativeL2": 0.000036141552300200296,
+          "limit": 0.02100019645690918
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00010335445404052734,
+          "maxRef": 9.612106323242188,
+          "relativeL2": 0.0000431882143165726,
+          "limit": 0.021224212646484376
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00012946128845214844,
+          "maxRef": 9.62806510925293,
+          "relativeL2": 0.00004777397921804045,
+          "limit": 0.02125613021850586
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00008630752563476562,
+          "maxRef": 9.72783088684082,
+          "relativeL2": 0.00003369983838885012,
+          "limit": 0.02145566177368164
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0001004934310913086,
+          "maxRef": 10.314265251159668,
+          "relativeL2": 0.000037513590920529426,
+          "limit": 0.022628530502319336
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.0001933574676513672,
+          "maxRef": 11.063995361328125,
+          "relativeL2": 0.0000432980743189584,
+          "limit": 0.02412799072265625
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00035572052001953125,
+          "maxRef": 15.735475540161133,
+          "relativeL2": 0.000041453427510776296,
+          "limit": 0.03347095108032227
+        }
+      ],
+      "projection": {
+        "maxError": 0.0004100799560546875,
+        "maxRef": 20.867084503173828,
+        "relativeL2": 0.00003658391472373604,
+        "limit": 0.043734169006347655
+      },
+      "eventLogits": {
+        "maxError": 0.0008392333984375,
+        "maxRef": 36.44569778442383,
+        "relativeL2": 0.000015614456229621037,
+        "limit": 0.07489139556884766
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 187,
+      "tokens": 1,
+      "embedding": {
+        "maxError": 2.384185791015625e-7,
+        "maxRef": 10.112442970275879,
+        "relativeL2": 8.084250488665586e-8,
+        "limit": 0.022224885940551758
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.0000024139881134033203,
+          "maxRef": 6.7975263595581055,
+          "relativeL2": 0.0000014097066910354342,
+          "limit": 0.015595052719116211
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.0000073909759521484375,
+          "maxRef": 6.3226470947265625,
+          "relativeL2": 0.00000400601988798964,
+          "limit": 0.014645294189453125
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.000028431415557861328,
+          "maxRef": 5.441516399383545,
+          "relativeL2": 0.000011700750446869565,
+          "limit": 0.01288303279876709
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.000031828880310058594,
+          "maxRef": 6.144875526428223,
+          "relativeL2": 0.000014757538700641105,
+          "limit": 0.014289751052856445
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00013744831085205078,
+          "maxRef": 5.227207660675049,
+          "relativeL2": 0.000022302139541306784,
+          "limit": 0.012454415321350098
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00014710426330566406,
+          "maxRef": 4.971532344818115,
+          "relativeL2": 0.00003875855871576448,
+          "limit": 0.011943064689636232
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00013208389282226562,
+          "maxRef": 5.958724021911621,
+          "relativeL2": 0.00005288397496344547,
+          "limit": 0.013917448043823243
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.0001513957977294922,
+          "maxRef": 5.418533802032471,
+          "relativeL2": 0.00005348231054945611,
+          "limit": 0.012837067604064941
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.0001316070556640625,
+          "maxRef": 5.305997371673584,
+          "relativeL2": 0.00003914498465638528,
+          "limit": 0.012611994743347168
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0001589059829711914,
+          "maxRef": 7.324037551879883,
+          "relativeL2": 0.00005059421097625288,
+          "limit": 0.016648075103759766
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00015413761138916016,
+          "maxRef": 7.888937473297119,
+          "relativeL2": 0.0000525185500761389,
+          "limit": 0.01777787494659424
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00021409988403320312,
+          "maxRef": 11.804515838623047,
+          "relativeL2": 0.00004732471914158415,
+          "limit": 0.025609031677246093
+        }
+      ],
+      "projection": {
+        "maxError": 0.0004227161407470703,
+        "maxRef": 5.889968395233154,
+        "relativeL2": 0.0000637358858439956,
+        "limit": 0.013779936790466308
+      },
+      "eventLogits": {
+        "maxError": 0.000293731689453125,
+        "maxRef": 11.004494667053223,
+        "relativeL2": 0.00001493341233260905,
+        "limit": 0.024008989334106445
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 188,
+      "tokens": 1,
+      "embedding": {
+        "maxError": 2.384185791015625e-7,
+        "maxRef": 10.497572898864746,
+        "relativeL2": 7.141676930190674e-8,
+        "limit": 0.02299514579772949
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 0.0000011026859283447266,
+          "maxRef": 7.053038120269775,
+          "relativeL2": 6.933639119459658e-7,
+          "limit": 0.01610607624053955
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000006183981895446777,
+          "maxRef": 6.710737228393555,
+          "relativeL2": 0.000003845514631523894,
+          "limit": 0.015421474456787109
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.000027477741241455078,
+          "maxRef": 4.842861175537109,
+          "relativeL2": 0.00001003024195055129,
+          "limit": 0.011685722351074219
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.000025063753128051758,
+          "maxRef": 5.030550956726074,
+          "relativeL2": 0.000012954260700001678,
+          "limit": 0.012061101913452148
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00008034706115722656,
+          "maxRef": 4.228192329406738,
+          "relativeL2": 0.0000200461380267612,
+          "limit": 0.010456384658813477
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00009799003601074219,
+          "maxRef": 3.324552297592163,
+          "relativeL2": 0.000038846345339826865,
+          "limit": 0.008649104595184327
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00010371208190917969,
+          "maxRef": 3.9671905040740967,
+          "relativeL2": 0.0000497402439771919,
+          "limit": 0.009934381008148193
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.0002980232238769531,
+          "maxRef": 3.5214767456054688,
+          "relativeL2": 0.00006125242006951893,
+          "limit": 0.009042953491210938
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.000194549560546875,
+          "maxRef": 4.011477470397949,
+          "relativeL2": 0.00003775815733486587,
+          "limit": 0.010022954940795898
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.00013446807861328125,
+          "maxRef": 6.763952732086182,
+          "relativeL2": 0.000037291666133654875,
+          "limit": 0.015527905464172364
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00017976760864257812,
+          "maxRef": 9.048471450805664,
+          "relativeL2": 0.000037153524738022966,
+          "limit": 0.020096942901611327
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.0003199577331542969,
+          "maxRef": 7.4507904052734375,
+          "relativeL2": 0.00005205941841814884,
+          "limit": 0.016901580810546876
+        }
+      ],
+      "projection": {
+        "maxError": 0.0002994537353515625,
+        "maxRef": 5.9928412437438965,
+        "relativeL2": 0.00004799792793530562,
+        "limit": 0.013985682487487792
+      },
+      "eventLogits": {
+        "maxError": 0.0007762908935546875,
+        "maxRef": 20.085205078125,
+        "relativeL2": 0.00002665028704806787,
+        "limit": 0.04217041015625
+      }
+    },
+    {
+      "phase": "reference-voice",
+      "position": 189,
+      "tokens": 1,
+      "embedding": {
+        "maxError": 0,
+        "maxRef": 8.679675102233887,
+        "relativeL2": 0,
+        "limit": 0.019359350204467773
+      },
+      "layers": [
+        {
+          "block": 0,
+          "pass": -1,
+          "maxError": 7.152557373046875e-7,
+          "maxRef": 9.234134674072266,
+          "relativeL2": 4.6457814457152816e-7,
+          "limit": 0.02046826934814453
+        },
+        {
+          "block": 1,
+          "pass": -1,
+          "maxError": 0.000004887580871582031,
+          "maxRef": 9.309148788452148,
+          "relativeL2": 0.0000022733549179428607,
+          "limit": 0.020618297576904296
+        },
+        {
+          "block": 2,
+          "pass": -1,
+          "maxError": 0.000013202428817749023,
+          "maxRef": 8.877411842346191,
+          "relativeL2": 0.000008491789412733714,
+          "limit": 0.019754823684692384
+        },
+        {
+          "block": 3,
+          "pass": -1,
+          "maxError": 0.00003916025161743164,
+          "maxRef": 8.783780097961426,
+          "relativeL2": 0.000020476745227224957,
+          "limit": 0.019567560195922852
+        },
+        {
+          "block": 4,
+          "pass": -1,
+          "maxError": 0.00007665157318115234,
+          "maxRef": 8.796826362609863,
+          "relativeL2": 0.000027837716697938475,
+          "limit": 0.019593652725219728
+        },
+        {
+          "block": 5,
+          "pass": -1,
+          "maxError": 0.00009495019912719727,
+          "maxRef": 9.060614585876465,
+          "relativeL2": 0.000037902987859251625,
+          "limit": 0.02012122917175293
+        },
+        {
+          "block": 3,
+          "pass": 0,
+          "maxError": 0.00007426738739013672,
+          "maxRef": 9.029677391052246,
+          "relativeL2": 0.000035361619624301794,
+          "limit": 0.020059354782104494
+        },
+        {
+          "block": 4,
+          "pass": 0,
+          "maxError": 0.00009500980377197266,
+          "maxRef": 8.981972694396973,
+          "relativeL2": 0.00003934803950090187,
+          "limit": 0.019963945388793945
+        },
+        {
+          "block": 5,
+          "pass": 0,
+          "maxError": 0.00007152557373046875,
+          "maxRef": 9.102280616760254,
+          "relativeL2": 0.00003301701523876996,
+          "limit": 0.020204561233520508
+        },
+        {
+          "block": 6,
+          "pass": -1,
+          "maxError": 0.0001499652862548828,
+          "maxRef": 8.622621536254883,
+          "relativeL2": 0.00005773974431057258,
+          "limit": 0.019245243072509768
+        },
+        {
+          "block": 7,
+          "pass": -1,
+          "maxError": 0.00014740228652954102,
+          "maxRef": 6.583552837371826,
+          "relativeL2": 0.00005993010307162279,
+          "limit": 0.015167105674743653
+        },
+        {
+          "block": 8,
+          "pass": -1,
+          "maxError": 0.00021147727966308594,
+          "maxRef": 8.304500579833984,
+          "relativeL2": 0.0000639485390077249,
+          "limit": 0.01860900115966797
+        }
+      ],
+      "projection": {
+        "maxError": 0.001201629638671875,
+        "maxRef": 75.43012237548828,
+        "relativeL2": 0.00002707921993654415,
+        "limit": 0.15286024475097656
+      },
+      "eventLogits": {
+        "maxError": 0.0007953643798828125,
+        "maxRef": 26.806272506713867,
+        "relativeL2": 0.000017758331275679596,
+        "limit": 0.05561254501342774
+      }
+    }
+  ],
+  "guidance": {
+    "z": {
+      "maxError": 0.0015716552734375,
+      "maxRef": 100.84644317626953,
+      "relativeL2": 0.000026517396931099114,
+      "limit": 0.3055393295288086
+    },
+    "logits": {
+      "maxError": 0.0010356903076171875,
+      "maxRef": 32.258514404296875,
+      "relativeL2": 0.00001879249010055566,
+      "limit": 0.09977554321289063
+    },
+    "referenceGap": {
+      "maxError": 0.0000025704503059387207,
+      "maxRef": 0.08236145228147507,
+      "relativeL2": 0.000033049407437461436,
+      "limit": 0.0032470843568444254
+    }
+  },
+  "referenceGapPeakSlot": 21,
+  "referenceGapClasses": 101,
+  "referenceGapSampled": false,
+  "intermediateReadbacksDuringGraph": 0,
+  "testedAt": "2026-12-30T14:01:10.736Z",
+  "chromeProduct": "Chrome/159.0.8154.113",
+  "headless": true
+}

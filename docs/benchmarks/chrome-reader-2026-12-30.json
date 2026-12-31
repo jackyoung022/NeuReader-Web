@@ -1,0 +1,117 @@
+{
+  "status": "pass",
+  "suite": "continuous-reader",
+  "device": "wasm-mt4",
+  "threads": 4,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "runtimeVersion": "2.0.1",
+  "runtimeIdentity": "ce0c2a0a064f63473d5c520fee573b401f9538eef510fbde6facf374ab216f78",
+  "chromeProduct": "Chrome/159.0.8154.113",
+  "playback": {
+    "device": "wasm-mt4",
+    "segments": [
+      {
+        "index": 0,
+        "text": "雨后的清晨，院子里传来清脆的鸟鸣。我把书放在窗边的小桌上。",
+        "scheduledAt": 0.96,
+        "endAt": 6.679999999999999,
+        "waitToScheduleMs": 1641.289999961853,
+        "transitionGapMs": null,
+        "cacheHit": false,
+        "seconds": 5.72,
+        "underruns": 0,
+        "innerGapMs": 0,
+        "rtf": 0.7298409090592312,
+        "alignedRanges": 26
+      },
+      {
+        "index": 1,
+        "text": "读到有趣的地方，我停下来想一想，再把新发现写在笔记本里。",
+        "scheduledAt": 6.762666666666667,
+        "endAt": 11.64266666666667,
+        "waitToScheduleMs": 7441.069999933243,
+        "transitionGapMs": 82.66666666666822,
+        "cacheHit": false,
+        "seconds": 4.88,
+        "underruns": 0,
+        "innerGapMs": 0,
+        "rtf": 0.6160543032845512,
+        "alignedRanges": 25
+      },
+      {
+        "index": 2,
+        "text": "窗外的树叶轻轻摇动，阳光穿过枝条，在地面留下细碎的光影。",
+        "scheduledAt": 11.76,
+        "endAt": 17.72,
+        "waitToScheduleMs": 12804.449999809265,
+        "transitionGapMs": 117.33333333332929,
+        "cacheHit": true,
+        "seconds": 5.96,
+        "underruns": 0,
+        "innerGapMs": 0,
+        "rtf": 0.5921426174624654,
+        "alignedRanges": 25
+      },
+      {
+        "index": 3,
+        "text": "当我合上书时，已经读完了一个完整的故事，心里感到十分平静。",
+        "scheduledAt": 17.808,
+        "endAt": 22.808,
+        "waitToScheduleMs": 18852.664999961853,
+        "transitionGapMs": 88.00000000000097,
+        "cacheHit": true,
+        "seconds": 5,
+        "underruns": 0,
+        "innerGapMs": 0,
+        "rtf": 0.6024970000267029,
+        "alignedRanges": 26
+      }
+    ],
+    "pauseCheck": {
+      "state": "suspended",
+      "deltaSeconds": 0,
+      "passed": true
+    },
+    "firstScheduledMs": 1641.289999961853,
+    "transitionGapMaxMs": 117.33333333332929,
+    "innerGapTotalMs": 0,
+    "underruns": 0,
+    "freshSegments": 2,
+    "actualSyntheses": 4,
+    "cacheHits": 2,
+    "elapsedMs": 23930.96499991417
+  },
+  "cache": {
+    "device": "wasm-mt4",
+    "modelCached": true,
+    "workerCreated": false,
+    "items": [
+      {
+        "text": "雨后的清晨，院子里传来清脆的鸟鸣。我把书放在窗边的小桌上。",
+        "cacheHit": true,
+        "samples": 137280,
+        "lookupMs": 4.539999961853027
+      },
+      {
+        "text": "读到有趣的地方，我停下来想一想，再把新发现写在笔记本里。",
+        "cacheHit": true,
+        "samples": 117120,
+        "lookupMs": 4.134999990463257
+      },
+      {
+        "text": "窗外的树叶轻轻摇动，阳光穿过枝条，在地面留下细碎的光影。",
+        "cacheHit": true,
+        "samples": 143040,
+        "lookupMs": 5.305000066757202
+      },
+      {
+        "text": "当我合上书时，已经读完了一个完整的故事，心里感到十分平静。",
+        "cacheHit": true,
+        "samples": 120000,
+        "lookupMs": 4.085000038146973
+      }
+    ],
+    "elapsedMs": 18.230000019073486
+  },
+  "subjectiveListening": "not tested"
+}

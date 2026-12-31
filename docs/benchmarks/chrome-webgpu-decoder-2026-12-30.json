@@ -1,0 +1,176 @@
+{
+  "status": "pass",
+  "kind": "neutts-controlled-webgpu-pcm",
+  "modelInference": false,
+  "linguisticSpeech": false,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false,
+    "features": [
+      "depth32float-stencil8",
+      "rg11b10ufloat-renderable",
+      "bgra8unorm-storage",
+      "texture-formats-tier1",
+      "texture-compression-bc",
+      "dual-source-blending",
+      "core-features-and-limits",
+      "float32-filterable",
+      "indirect-first-instance",
+      "texture-compression-astc-sliced-3d",
+      "float32-blendable",
+      "atomic-vec2u-min-max",
+      "subgroup-size-control",
+      "texture-compression-unaligned",
+      "texture-compression-astc",
+      "texture-compression-etc2",
+      "depth-clip-control",
+      "texture-compression-bc-sliced-3d",
+      "shader-f16",
+      "timestamp-query",
+      "clip-distances",
+      "texture-formats-tier2",
+      "primitive-index",
+      "texture-component-swizzle",
+      "subgroups"
+    ],
+    "maxStorageBufferBindingSize": 134217728
+  },
+  "generatedFrames": 3,
+  "latentWidth": 96,
+  "flowSteps": 4,
+  "source": "actual-gpu-flow-latents-with-controlled-prefix-and-noise",
+  "postCalibration": "affH",
+  "decoderLayers": 2,
+  "upsampleRatios": [
+    8,
+    6,
+    5,
+    4
+  ],
+  "frameSamples": 1920,
+  "samples": 5760,
+  "sampleRate": 24000,
+  "seconds": 0.24,
+  "rms": 0.05066755724170623,
+  "peak": 0.27607765793800354,
+  "reference": "independent-js-f32-weight-math-not-native-runtime-parity",
+  "tolerance": 0.005,
+  "validation": [
+    {
+      "name": "frames",
+      "maxError": 0.00000762939453125,
+      "maxRef": 103.59121704101562,
+      "relativeL2": 8.071112456285701e-8,
+      "limit": 0.5229560852050781
+    },
+    {
+      "name": "input",
+      "maxError": 0.00008177757263183594,
+      "maxRef": 5.812966346740723,
+      "relativeL2": 0.000012973413919516871,
+      "limit": 0.034064831733703616
+    },
+    {
+      "name": "upsample",
+      "maxError": 0.000021904706954956055,
+      "maxRef": 3.4796371459960938,
+      "relativeL2": 0.000007498011183261258,
+      "limit": 0.02239818572998047
+    },
+    {
+      "name": "tf0",
+      "maxError": 0.00010395050048828125,
+      "maxRef": 20.79660415649414,
+      "relativeL2": 0.0000065500842371955635,
+      "limit": 0.1089830207824707
+    },
+    {
+      "name": "tf1",
+      "maxError": 0.00004839897155761719,
+      "maxRef": 11.550712585449219,
+      "relativeL2": 0.00000870097613879816,
+      "limit": 0.0627535629272461
+    },
+    {
+      "name": "transformer",
+      "maxError": 0.00004839897155761719,
+      "maxRef": 4.791851043701172,
+      "relativeL2": 0.000009486575661518876,
+      "limit": 0.02895925521850586
+    },
+    {
+      "name": "conv0",
+      "maxError": 0.00006341934204101562,
+      "maxRef": 4.816678524017334,
+      "relativeL2": 0.000008320007371484464,
+      "limit": 0.02908339262008667
+    },
+    {
+      "name": "stage0",
+      "maxError": 0.00025963783264160156,
+      "maxRef": 20.28073501586914,
+      "relativeL2": 0.00000781995543929982,
+      "limit": 0.1064036750793457
+    },
+    {
+      "name": "stage1",
+      "maxError": 0.00017213821411132812,
+      "maxRef": 5.861701011657715,
+      "relativeL2": 0.000008648053239283287,
+      "limit": 0.03430850505828858
+    },
+    {
+      "name": "stage2",
+      "maxError": 0.0002129077911376953,
+      "maxRef": 6.865059852600098,
+      "relativeL2": 0.000009882144600871434,
+      "limit": 0.03932529926300049
+    },
+    {
+      "name": "stage3",
+      "maxError": 0.00251007080078125,
+      "maxRef": 138.28668212890625,
+      "relativeL2": 0.0000147911582016265,
+      "limit": 0.6964334106445312
+    },
+    {
+      "name": "pcm",
+      "maxError": 0.000006765127182006836,
+      "maxRef": 0.2760801613330841,
+      "relativeL2": 0.000022700627281965608,
+      "limit": 0.006380400806665421
+    }
+  ],
+  "intermediateReadbacksDuringGraph": 0,
+  "stageBoundaryReadbacks": true,
+  "generationTrials": [
+    15.700000047683716,
+    7.164999961853027,
+    7.2149999141693115
+  ],
+  "cpuReferenceMs": 595.0600001811981,
+  "setupMs": 781.8799998760223,
+  "weightBytes": 25233988,
+  "activationBytes": 21505536,
+  "weightUploadCount": 161,
+  "dispatches": 116,
+  "validationReadbackBytes": 1399296,
+  "medianMs": 7.045000076293945,
+  "decoderRTF": 0.029354166984558106,
+  "trials": [
+    7.184999942779541,
+    7.0249998569488525,
+    7.045000076293945
+  ],
+  "testedAt": "2026-12-30T13:49:15.729Z",
+  "subjectiveListening": "not tested",
+  "chromeProduct": "Chrome/159.0.8154.113",
+  "headless": true,
+  "chromeDecodedDuration": 0.24,
+  "wavBytes": 11564,
+  "wavSHA256": "9cdcce8242cd8d58e0f43acee8978e89a419781ad9a7562cb6b2da0e7c3c268c"
+}

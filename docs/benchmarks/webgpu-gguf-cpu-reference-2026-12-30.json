@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "kind": "real-gguf-cpu-reference",
+  "modelInference": false,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "inventory": [
+    {
+      "file": "neutts-backbone-q8_0.gguf",
+      "tensorCount": 130,
+      "q8Matrices": 49
+    },
+    {
+      "file": "neutts-decoder-q8_0.gguf",
+      "tensorCount": 145,
+      "q8Matrices": 11
+    }
+  ],
+  "results": [
+    {
+      "file": "neutts-backbone-q8_0.gguf",
+      "tensor": "blocks.0.qkv.weight",
+      "rows": 1536,
+      "cols": 512,
+      "rawBytes": 835584,
+      "outputRMS": 0.12387154404000171,
+      "outputPeak": 0.4598791003227234,
+      "cpuReferenceMs": 5.279624999999996
+    },
+    {
+      "file": "neutts-backbone-q8_0.gguf",
+      "tensor": "blocks.0.w1.weight",
+      "rows": 2048,
+      "cols": 512,
+      "rawBytes": 1114112,
+      "outputRMS": 0.1298604974124636,
+      "outputPeak": 0.6834378838539124,
+      "cpuReferenceMs": 5.098500000000001
+    },
+    {
+      "file": "neutts-backbone-q8_0.gguf",
+      "tensor": "blocks.0.w2.weight",
+      "rows": 512,
+      "cols": 2048,
+      "rawBytes": 1114112,
+      "outputRMS": 0.17931957268463028,
+      "outputPeak": 0.4989287853240967,
+      "cpuReferenceMs": 5.154250000000005
+    },
+    {
+      "file": "neutts-decoder-q8_0.gguf",
+      "tensor": "tf.0.qkv",
+      "rows": 1536,
+      "cols": 512,
+      "rawBytes": 835584,
+      "outputRMS": 0.4528259012180103,
+      "outputPeak": 1.5680627822875977,
+      "cpuReferenceMs": 5.832791999999998
+    },
+    {
+      "file": "neutts-decoder-q8_0.gguf",
+      "tensor": "tf.0.w2",
+      "rows": 512,
+      "cols": 1280,
+      "rawBytes": 696320,
+      "outputRMS": 0.6516797664094043,
+      "outputPeak": 2.623236656188965,
+      "cpuReferenceMs": 3.055416000000008
+    }
+  ],
+  "testedAt": "2026-12-30T12:40:50.224Z"
+}

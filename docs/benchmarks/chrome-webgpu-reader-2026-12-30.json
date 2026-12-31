@@ -1,0 +1,324 @@
+{
+  "status": "pass",
+  "suite": "continuous-reader",
+  "device": "webgpu",
+  "threads": 0,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "runtimeVersion": "2.0.1",
+  "runtimeIdentity": "5bb9a3ed28251fd62af2ab00d4bfcc575243cc29dc7d96121976e990b97fd5a1",
+  "chromeProduct": "Chrome/159.0.8154.113",
+  "playback": {
+    "device": "webgpu",
+    "workersCreated": 1,
+    "segments": [
+      {
+        "backend": "webgpu",
+        "requestIndex": 1,
+        "fragments": [
+          {
+            "start": 0,
+            "end": 17,
+            "sourceLength": 17,
+            "units": 15,
+            "frames": 42,
+            "flowFrames": 42,
+            "eos": true,
+            "seconds": 3.22,
+            "prefillMs": 235.7350001335144,
+            "generationMs": 1296.8700001239777,
+            "decoderMs": 101.71499991416931,
+            "decoderSetupMs": 82.68499994277954,
+            "decoderWeightBytes": 25233988,
+            "readbackBytes": 399360
+          },
+          {
+            "start": 17,
+            "end": 29,
+            "sourceLength": 12,
+            "units": 11,
+            "frames": 35,
+            "flowFrames": 35,
+            "eos": true,
+            "seconds": 2.66,
+            "prefillMs": 202.7699999809265,
+            "generationMs": 954.2200000286102,
+            "decoderMs": 89.0699999332428,
+            "decoderSetupMs": 40.14500021934509,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 345600
+          }
+        ],
+        "index": 0,
+        "text": "雨后的清晨，院子里传来清脆的鸟鸣。我把书放在窗边的小桌上。",
+        "scheduledAt": 2.2293333333333334,
+        "endAt": 8.109333333333334,
+        "waitToScheduleMs": 2320.039999961853,
+        "transitionGapMs": null,
+        "cacheHit": false,
+        "seconds": 5.88,
+        "underruns": 0,
+        "innerGapMs": 0,
+        "rtf": 0.5210391156527461,
+        "alignedRanges": 26
+      },
+      {
+        "backend": "webgpu",
+        "requestIndex": 2,
+        "fragments": [
+          {
+            "start": 0,
+            "end": 16,
+            "sourceLength": 16,
+            "units": 14,
+            "frames": 36,
+            "flowFrames": 36,
+            "eos": true,
+            "seconds": 2.78,
+            "prefillMs": 200.50999999046326,
+            "generationMs": 1129,
+            "decoderMs": 90.63000011444092,
+            "decoderSetupMs": 38.97499990463257,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 353280
+          },
+          {
+            "start": 16,
+            "end": 28,
+            "sourceLength": 12,
+            "units": 11,
+            "frames": 29,
+            "flowFrames": 28,
+            "eos": true,
+            "seconds": 2.14,
+            "prefillMs": 214.83500003814697,
+            "generationMs": 812.4449999332428,
+            "decoderMs": 77.06500005722046,
+            "decoderSetupMs": 39.519999980926514,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 299520
+          }
+        ],
+        "index": 1,
+        "text": "读到有趣的地方，我停下来想一想，再把新发现写在笔记本里。",
+        "scheduledAt": 8.192,
+        "endAt": 13.112,
+        "waitToScheduleMs": 8279.745000123978,
+        "transitionGapMs": 82.66666666666644,
+        "cacheHit": true,
+        "seconds": 4.92,
+        "underruns": 0,
+        "innerGapMs": 0,
+        "rtf": 0.53125,
+        "alignedRanges": 25
+      },
+      {
+        "backend": "webgpu",
+        "requestIndex": 3,
+        "fragments": [
+          {
+            "start": 0,
+            "end": 10,
+            "sourceLength": 10,
+            "units": 9,
+            "frames": 26,
+            "flowFrames": 26,
+            "eos": true,
+            "seconds": 1.96,
+            "prefillMs": 211.12999987602234,
+            "generationMs": 673.1449999809265,
+            "decoderMs": 71.86999988555908,
+            "decoderSetupMs": 39.94000005722046,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 276480
+          },
+          {
+            "start": 10,
+            "end": 17,
+            "sourceLength": 7,
+            "units": 6,
+            "frames": 19,
+            "flowFrames": 19,
+            "eos": true,
+            "seconds": 1.4,
+            "prefillMs": 188.54499983787537,
+            "generationMs": 464.25999999046326,
+            "decoderMs": 59.67500019073486,
+            "decoderSetupMs": 39.0699999332428,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 222720
+          },
+          {
+            "start": 17,
+            "end": 28,
+            "sourceLength": 11,
+            "units": 10,
+            "frames": 28,
+            "flowFrames": 27,
+            "eos": true,
+            "seconds": 2.06,
+            "prefillMs": 214.04500007629395,
+            "generationMs": 776.4100000858307,
+            "decoderMs": 75.5550000667572,
+            "decoderSetupMs": 39.83500003814697,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 291840
+          }
+        ],
+        "index": 2,
+        "text": "窗外的树叶轻轻摇动，阳光穿过枝条，在地面留下细碎的光影。",
+        "scheduledAt": 13.194666666666667,
+        "endAt": 18.614666666666665,
+        "waitToScheduleMs": 13645.275000095367,
+        "transitionGapMs": 82.66666666666644,
+        "cacheHit": true,
+        "seconds": 5.42,
+        "underruns": 0,
+        "innerGapMs": 0,
+        "rtf": 0.5294400369109263,
+        "alignedRanges": 25
+      },
+      {
+        "backend": "webgpu",
+        "requestIndex": 4,
+        "fragments": [
+          {
+            "start": 0,
+            "end": 7,
+            "sourceLength": 7,
+            "units": 6,
+            "frames": 17,
+            "flowFrames": 17,
+            "eos": true,
+            "seconds": 1.24,
+            "prefillMs": 176.98499989509583,
+            "generationMs": 421.289999961853,
+            "decoderMs": 55.71500015258789,
+            "decoderSetupMs": 38.85499978065491,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 207360
+          },
+          {
+            "start": 7,
+            "end": 20,
+            "sourceLength": 13,
+            "units": 12,
+            "frames": 29,
+            "flowFrames": 28,
+            "eos": true,
+            "seconds": 2.16,
+            "prefillMs": 215.44000005722046,
+            "generationMs": 856.9299998283386,
+            "decoderMs": 77.58500003814697,
+            "decoderSetupMs": 1.3250000476837158,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 299520
+          },
+          {
+            "start": 20,
+            "end": 29,
+            "sourceLength": 9,
+            "units": 8,
+            "frames": 21,
+            "flowFrames": 20,
+            "eos": true,
+            "seconds": 1.52,
+            "prefillMs": 221.88499999046326,
+            "generationMs": 550.0950000286102,
+            "decoderMs": 62.84500002861023,
+            "decoderSetupMs": 39.325000047683716,
+            "decoderWeightBytes": 0,
+            "readbackBytes": 238080
+          }
+        ],
+        "index": 3,
+        "text": "当我合上书时，已经读完了一个完整的故事，心里感到十分平静。",
+        "scheduledAt": 18.703999999999997,
+        "endAt": 23.623999999999995,
+        "waitToScheduleMs": 19153.075000047684,
+        "transitionGapMs": 89.33333333333238,
+        "cacheHit": true,
+        "seconds": 4.92,
+        "underruns": 0,
+        "innerGapMs": 0,
+        "rtf": 0.5558282520228285,
+        "alignedRanges": 26
+      }
+    ],
+    "skippedSymbols": [
+      {
+        "position": 0,
+        "text": "！"
+      },
+      {
+        "position": 2,
+        "text": "……"
+      },
+      {
+        "position": 3,
+        "text": "？！"
+      },
+      {
+        "position": 5,
+        "text": "💡"
+      },
+      {
+        "position": 7,
+        "text": "——"
+      },
+      {
+        "position": 9,
+        "text": "！"
+      }
+    ],
+    "pauseCheck": {
+      "state": "suspended",
+      "deltaSeconds": 0,
+      "passed": true
+    },
+    "firstScheduledMs": 2320.039999961853,
+    "transitionGapMaxMs": 89.33333333333238,
+    "innerGapTotalMs": 0,
+    "underruns": 0,
+    "freshSegments": 1,
+    "actualSyntheses": 4,
+    "cacheHits": 4,
+    "elapsedMs": 24155.390000104904
+  },
+  "cache": {
+    "device": "webgpu",
+    "modelCached": true,
+    "workerCreated": false,
+    "items": [
+      {
+        "backend": "webgpu",
+        "text": "雨后的清晨，院子里传来清脆的鸟鸣。我把书放在窗边的小桌上。",
+        "cacheHit": true,
+        "samples": 141120,
+        "lookupMs": 3.9749999046325684
+      },
+      {
+        "backend": "webgpu",
+        "text": "读到有趣的地方，我停下来想一想，再把新发现写在笔记本里。",
+        "cacheHit": true,
+        "samples": 118080,
+        "lookupMs": 8.730000019073486
+      },
+      {
+        "backend": "webgpu",
+        "text": "窗外的树叶轻轻摇动，阳光穿过枝条，在地面留下细碎的光影。",
+        "cacheHit": true,
+        "samples": 130080,
+        "lookupMs": 7.819999933242798
+      },
+      {
+        "backend": "webgpu",
+        "text": "当我合上书时，已经读完了一个完整的故事，心里感到十分平静。",
+        "cacheHit": true,
+        "samples": 118080,
+        "lookupMs": 4.174999952316284
+      }
+    ],
+    "elapsedMs": 24.830000162124634
+  },
+  "subjectiveListening": "not tested"
+}

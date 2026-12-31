@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeuReader · Chrome 中文音频验收</title><link rel="stylesheet" href="./styles.css"></head>
+<body class="smoke-page">
+  <header class="topbar"><a class="brand" href="./"><span class="logo">N</span>NeuReader <small>WEB</small></a><a class="subtle" href="./">返回阅读器</a></header>
+  <main class="smoke-content">
+    <h1>Chrome 中文合成验收</h1>
+    <p class="hint">只使用官方 NeuTTS Mini 1 · WASM CPU。测试绕过音频缓存；不调用系统语音、原生服务或云 API。</p>
+    <section class="smoke-card">
+      <h2>1. 模型与运行组件</h2>
+      <p id="smoke-runtime" role="status">正在检查运行组件…</p>
+      <p id="smoke-model" role="status">正在检查模型缓存…</p>
+      <label for="smoke-files">导入两份已授权下载的 GGUF 权重（SHA-256 校验）</label>
+      <input id="smoke-files" type="file" multiple accept=".gguf">
+    </section>
+    <section class="smoke-card">
+      <h2>2. 真实中文音频合成</h2>
+      <label for="smoke-device">推理后端（使用同一 NeuTTS 模型）</label>
+      <select id="smoke-device"><option value="wasm">WASM SIMD · 1 线程</option><option value="wasm-mt2">WASM SIMD · 2 线程</option><option value="wasm-mt4">WASM SIMD · 4 线程</option><option value="webgpu">WebGPU · 阅读器实验后端</option></select>
+      <label for="smoke-voice">官方中文音色</label>
+      <select id="smoke-voice"><option value="mei">Mei</option><option value="wei">Wei</option><option value="hao">Hao</option></select>
+      <label for="smoke-text">中文文本（1–80 字）</label>
+      <textarea id="smoke-text" rows="3" maxlength="80">清晨的阳光照进书房。我们打开一本书，安静地阅读。</textarea>
+      <label class="check"><input type="checkbox" id="smoke-stream"> 验证 Worker PCM 分块传输（输出仍为完整 WAV）</label>
+      <div class="smoke-actions"><button class="primary" id="smoke-run" disabled>运行真实中文合成</button><button class="subtle" id="smoke-cancel" disabled>取消</button></div>
+      <p id="smoke-status" role="status">等待模型和运行组件</p>
+      <div id="smoke-result" data-state="waiting" role="status"></div>
+      <audio id="smoke-audio" controls preload="metadata" hidden></audio>
+      <a id="smoke-wav" class="outline" download="neutts-chrome-zh.wav" hidden>下载本次 WAV</a>
+    </section>
+    <section class="smoke-card">
+      <h2>3. 连续朗读与缓存验收</h2>
+      <p class="hint">真实播放四个中文段落、预取下一段、暂停/恢复，报告调度等待与缓冲间隙。完成后刷新页面验证模型与音频缓存复用。</p>
+      <button class="primary" id="smoke-reader" disabled>运行连续朗读测试</button>
+      <button class="outline" id="smoke-warm" disabled>刷新后验证缓存命中</button>
+      <div id="smoke-reader-result" data-state="waiting" role="status"></div>
+    </section>
+    <section class="smoke-card">
+      <h2>4. WebGPU 真实模型权重验证</h2>
+      <p class="hint">使用已授权导入的 NeuTTS Q8_0 张量和受控输入向量，与 CPU 参考结果比较，测试 GPU 派发和结果读回。不是完整模型语音推理。</p>
+      <button class="primary" id="smoke-gpu" disabled>验证真实 NeuTTS WebGPU 算子</button>
+      <div id="smoke-gpu-result" data-state="waiting" role="status"></div>
+    </section>
+    <section class="smoke-card">
+      <h2>5. WebGPU 主干前向计算</h2>
+      <p class="hint">8 个受控 token 的真实嵌入，执行 9 个物理层、12 次 Transformer 层计算、循环门控和最终 Z 投影。中间结果驻留 GPU；对照 CPU 的每层激活。未包含语音条件、增量 KV 缓存、采样或解码器。</p>
+      <button class="primary" id="smoke-backbone" disabled>验证 NeuTTS 主干前向计算</button>
+      <div id="smoke-backbone-result" data-state="waiting" role="status"></div>
+    </section>
+    <section class="smoke-card">
+      <h2>6. WebGPU 增量 KV 缓存与事件头</h2>
+      <p class="hint">真实模型权重；4-token prefill、8 次增量追加、F16 KV 驻留、BOS 与受控 96 维声学帧输入、111 维事件 logits；逐层对照 CPU，验证重置与全单步。尚不是自由语音生成或解码。</p>
+      <button class="primary" id="smoke-incremental" disabled>验证增量 KV 缓存与事件头</button>
+      <div id="smoke-incremental-result" data-state="waiting" role="status"></div>
+    </section>
+    <section class="smoke-card">
+      <h2>7. WebGPU 声学潜变量生成与反馈</h2>
+      <p class="hint">从实际 GPU Z 投影和固定噪声计算官方 Flow Head 的四步声学潜变量，生成三个 96 维帧并逐次反馈至 KV 主干。阶段边界读回用于校验；不是自由中文语音生成，不输出 PCM。</p>
+      <button class="primary" id="smoke-flow" disabled>验证 Flow Head 声学帧反馈</button>
+      <div id="smoke-flow-result" data-state="waiting" role="status"></div>
+    </section>
+    <section class="smoke-card">
+      <h2>8. WebGPU 声学帧到 PCM</h2>
+      <p class="hint">实际主干和 Flow Head 产生 3 个受控声学帧，使用真实 MiniDec 权重完成 affH 校正、Transformer 和四级 SEANet 上采样；逐阶段对比 CPU 参考并保存 24 kHz WAV。此为非语言测试波形，不是中文朗读。</p>
+      <button class="primary" id="smoke-decoder" disabled>验证 WebGPU PCM 解码</button>
+      <div id="smoke-decoder-result" data-state="waiting" role="status"></div>
+      <audio id="smoke-decoder-audio" controls hidden></audio>
+      <a id="smoke-decoder-wav" download="neutts-controlled-webgpu.wav" hidden>下载受控测试波形</a>
+    </section>
+    <section class="smoke-card">
+      <h2>9. 官方中文前处理与音色条件</h2>
+      <p class="hint">独立官方 WASM 前处理进行中文数字、声调及 token 化，加载原始 Mei/Wei/Hao 音色并转换参考帧；真实 prompt + BOS + 参考事件/帧输入 GPU，逐层校验及 CFG/参考间隔分布。未进行事件采样或中文音频合成。</p>
+      <button class="primary" id="smoke-prompt" disabled>验证中文与音色条件 GPU prefill</button>
+      <div id="smoke-prompt-result" data-state="waiting" role="status"></div>
+    </section>
+    <section class="smoke-card">
+      <h2>10. WebGPU 真实中文语音生成</h2>
+      <p class="hint">官方中文前处理与 Mei 音色，GPU 双分支 KV、自由事件采样、四步 Flow 声学帧生成、参考音色预热与 PCM 解码。固定短句、固定实验种子；完整 EOS 和 CPU 数值校验后提供 WAV。尚未接入正式朗读引擎。</p>
+      <button class="primary" id="smoke-speech" disabled>生成真实中文 WebGPU 音频</button>
+      <div id="smoke-speech-result" data-state="waiting" role="status"></div>
+      <audio id="smoke-speech-audio" controls hidden></audio>
+      <a id="smoke-speech-wav" download="neutts-webgpu-zh.wav" hidden>下载中文音频</a>
+    </section>
+  </main>
+  <script type="module" src="./src/chrome-smoke.js"></script>
+</body>
+</html>

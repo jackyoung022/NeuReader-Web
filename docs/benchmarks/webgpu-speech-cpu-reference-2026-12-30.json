@@ -1,0 +1,147 @@
+{
+  "status": "pass",
+  "kind": "neutts-zh-cpu-math-reference",
+  "modelInference": true,
+  "backend": "cpu-reference",
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "frontendIdentity": "221943d30a6280436a0e69bd31d6c48450e44a6c1836c96537e2fc5f07d9e16b",
+  "language": "zh",
+  "voice": "mei",
+  "text": "清晨的阳光照进书房。",
+  "projection": {
+    "maxError": 0,
+    "maxRef": 5.701401233673096,
+    "relativeL2": 0,
+    "limit": 0.013402802467346191
+  },
+  "logits": {
+    "maxError": 0,
+    "maxRef": 12.010425567626953,
+    "relativeL2": 0,
+    "limit": 0.026020851135253906
+  },
+  "stream": [
+    -1,
+    -1,
+    2,
+    20,
+    -1,
+    -1,
+    8,
+    4,
+    18,
+    -1,
+    -1,
+    8,
+    4,
+    15,
+    -1,
+    9,
+    5,
+    21,
+    -1,
+    -1,
+    -1,
+    8,
+    11,
+    5,
+    21,
+    -1,
+    -1,
+    -1,
+    8,
+    11,
+    5,
+    18,
+    -1,
+    -1,
+    9,
+    11,
+    -1,
+    2,
+    18,
+    -1,
+    -1,
+    6,
+    2,
+    19,
+    -1,
+    -1,
+    7,
+    12,
+    5,
+    21,
+    -1,
+    -1,
+    -1,
+    8,
+    12,
+    -1
+  ],
+  "unitTiming": [
+    {
+      "startSlot": 8,
+      "endSlot": 18
+    },
+    {
+      "startSlot": 18,
+      "endSlot": 26
+    },
+    {
+      "startSlot": 26,
+      "endSlot": 31
+    },
+    {
+      "startSlot": 31,
+      "endSlot": 42
+    },
+    {
+      "startSlot": 43,
+      "endSlot": 54
+    },
+    {
+      "startSlot": 55,
+      "endSlot": 63
+    },
+    {
+      "startSlot": 64,
+      "endSlot": 72
+    },
+    {
+      "startSlot": 72,
+      "endSlot": 81
+    },
+    {
+      "startSlot": 83,
+      "endSlot": 94
+    }
+  ],
+  "refGap": {
+    "gap": 11,
+    "kept": 45,
+    "until": 8,
+    "pause": 1
+  },
+  "frameCount": 24,
+  "flowCount": 23,
+  "forcedEvents": 15,
+  "steps": 56,
+  "eos": true,
+  "prefillMs": 45053.747959,
+  "generationMs": 22503.199458999996,
+  "flowMs": 2528.2823329999883,
+  "appendMs": 19920.226745999986,
+  "seed": 2026,
+  "cap": 64,
+  "samples": 42240,
+  "sampleRate": 24000,
+  "seconds": 1.76,
+  "rms": 0.1324998400317693,
+  "peak": 0.5566087961196899,
+  "trimSamples": 3840,
+  "subjectiveListening": "not tested",
+  "testedAt": "2026-12-30T14:10:02.958Z",
+  "wavBytes": 84524,
+  "wavSHA256": "db3f0a978fffda1798be942d3f10187ddbd10ee40a4ceba4018a0228037cf8c2",
+  "amplitudeStatsBeforeLeadTrim": true
+}

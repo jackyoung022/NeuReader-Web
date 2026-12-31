@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <title>NeuReader · 本地有声阅读器</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+</head>
+<body class="reader-app">
+  <header class="topbar app-header">
+    <div class="brand-group">
+      <button class="icon-button sidebar-toggle" id="toggle-side" aria-label="打开或折叠书架与目录" aria-controls="sidebar" aria-expanded="true" title="书架与目录"><span class="panel-icon" aria-hidden="true"></span></button>
+      <a href="#" id="home" class="brand"><span class="logo" aria-hidden="true">N</span><span>NeuReader</span></a>
+    </div>
+    <div class="top-actions">
+      <span class="local-indicator" title="图书和语音合成均在本机处理"><span class="dot"></span>本地阅读</span>
+      <button class="header-button" id="import-btn" title="导入 EPUB、MOBI、TXT 或 MD"><span aria-hidden="true" class="plus-icon">+</span><span>导入图书</span></button>
+      <button class="header-button settings-trigger" id="open-settings" title="阅读和模型设置" aria-haspopup="dialog"><span class="sliders-icon" aria-hidden="true"></span><span>设置</span></button>
+      <input id="file-input" type="file" accept=".epub,.mobi,.txt,.md" multiple hidden />
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="图书导航">
+      <div class="nav-tabs" role="tablist" aria-label="图书导航">
+        <button id="nav-library" role="tab" aria-controls="nav-library-panel" aria-selected="true" data-nav-tab="library">书架</button>
+        <button id="nav-toc" role="tab" aria-controls="nav-toc-panel" aria-selected="false" tabindex="-1" data-nav-tab="toc">目录</button>
+        <button id="nav-bookmarks" role="tab" aria-controls="nav-bookmarks-panel" aria-selected="false" tabindex="-1" data-nav-tab="bookmarks">书签</button>
+      </div>
+      <section id="nav-library-panel" role="tabpanel" aria-labelledby="nav-library">
+        <div id="dropzone" class="library-pane">
+          <div class="sidebar-heading"><span>我的图书</span><span id="book-count">0 本</span></div>
+          <div id="book-list" class="book-list"></div>
+          <p class="library-drop-hint">可将 EPUB、MOBI、TXT 或 MD 拖入书架。</p>
+        </div>
+      </section>
+      <section id="nav-toc-panel" role="tabpanel" aria-labelledby="nav-toc" hidden>
+        <div class="sidebar-heading"><span>章节目录</span><span id="chapter-count"></span></div>
+        <nav id="toc" class="toc" aria-label="章节目录"></nav>
+      </section>
+      <section id="nav-bookmarks-panel" role="tabpanel" aria-labelledby="nav-bookmarks" hidden>
+        <div class="sidebar-heading"><span>阅读书签</span></div>
+        <button id="bookmark-btn" class="outline">＋ 添加当前位置</button><div id="bookmarks" class="bookmarks"></div>
+      </section>
+    </aside>
+    <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="关闭图书导航" hidden></button>
+    <main class="main" id="main">
+      <div class="read-top">
+        <div class="breadcrumbs"><span id="book-crumb">我的书架</span><span id="chapter-crumb"></span></div>
+        <button id="model-setup" class="setup-link" hidden>配置 NeuTTS</button>
+      </div>
+      <article id="article" class="article" aria-label="正文"></article>
+      <div id="chapter-nav" class="chapter-nav" hidden>
+        <button id="prev-chapter">← 上一章</button><button id="next-chapter">下一章 →</button>
+      </div>
+    </main>
+  </div>
+  <footer class="player" aria-label="朗读播放器">
+    <div class="reading-progress">
+      <div class="progress-track" role="progressbar" aria-label="全书阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-bar"></div></div>
+    </div>
+    <div class="player-inner">
+      <div class="playing">
+        <div class="playing-meta"><strong id="now-title">准备阅读</strong><div id="status" role="status" aria-live="polite">导入图书或体验示例</div></div>
+      </div>
+      <div class="transport">
+        <button id="prev" title="上一段" aria-label="上一段" class="transport-skip">|◀</button>
+        <button id="play" class="play-button" title="播放" aria-label="播放">▶</button>
+        <button id="next" title="下一段" aria-label="下一段" class="transport-skip">▶|</button>
+        <button id="stop" title="停止朗读" aria-label="停止朗读" hidden>■</button>
+      </div>
+      <div class="player-end">
+        <button id="read-selection" class="selection-action" title="朗读所选文字" hidden>朗读选区</button>
+        <button id="cancel-task" class="header-button" hidden>取消任务</button>
+        <div class="progress-meta"><strong id="percent">0.0%</strong><span id="remaining">预计剩余 —</span><span id="segment" class="visually-hidden">—</span></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <div class="settings-header"><h2 id="settings-title">设置</h2><button id="close-settings" class="icon-button close-button" aria-label="关闭设置" title="关闭">×</button></div>
+    <div class="settings-layout">
+      <nav class="settings-tabs" role="tablist" aria-label="设置分类">
+        <button id="settings-reading" role="tab" aria-selected="true" aria-controls="settings-reading-panel" data-settings-tab="reading">朗读</button>
+        <button id="settings-appearance" role="tab" aria-selected="false" aria-controls="settings-appearance-panel" data-settings-tab="appearance" tabindex="-1">外观</button>
+        <button id="settings-book" role="tab" aria-selected="false" aria-controls="settings-book-panel" data-settings-tab="book" tabindex="-1">图书</button>
+        <button id="settings-model" role="tab" aria-selected="false" aria-controls="settings-model-panel" data-settings-tab="model" tabindex="-1">NeuTTS</button>
+        <button id="settings-advanced" role="tab" aria-selected="false" aria-controls="settings-advanced-panel" data-settings-tab="advanced" tabindex="-1">高级</button>
+      </nav>
+      <div class="settings-content inspector">
+        <section id="settings-reading-panel" role="tabpanel" aria-labelledby="settings-reading">
+          <h3>朗读偏好</h3>
+          <label for="language">朗读语言</label><select id="language"><option value="auto">自动识别 · 中 / 英</option><option value="zh">中文</option><option value="en">English</option></select><label for="voice">声音</label><select id="voice"></select><label for="rate">语速 <span id="rate-value">1.0×</span></label><input type="range" id="rate" min=".75" max="2" step=".05" value="1"><div class="scale"><span>0.75×</span><span>2×</span></div><label for="pause-profile">朗读停顿</label><select id="pause-profile"><option value="compact">紧凑</option><option value="natural" selected>自然（默认）</option><option value="relaxed">舒缓</option><option value="off">无额外停顿</option></select><p id="pause-preview" class="hint">句间 0.38 秒 · 段间 0.85 秒 · 章间 1.5 秒</p><label class="check"><input type="checkbox" id="follow" checked> 正文跟随朗读</label>
+          <label for="sleep">睡眠定时</label><select id="sleep"><option value="0">关闭</option><option value="5">5 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option></select><p id="sleep-status" class="hint"></p>
+        </section>
+        <section id="settings-appearance-panel" role="tabpanel" aria-labelledby="settings-appearance" hidden>
+          <h3>阅读外观</h3>
+          <div class="appearance-row"><span>正文字号</span><div class="font-control"><button id="font-smaller" aria-label="缩小字号" title="缩小字号">A−</button><output id="font-value">21</output><button id="font-larger" aria-label="增大字号" title="增大字号">A＋</button></div></div>
+          <div class="appearance-row"><span>深色主题</span><button id="theme-btn" class="switch-button" role="switch" aria-checked="false" aria-label="深色主题">关闭</button></div>
+        </section>
+        <section id="settings-book-panel" class="tools-section" role="tabpanel" aria-labelledby="settings-book" hidden>
+          <h3>图书工具</h3>
+          <button class="outline" id="export-chapter">导出本章 WAV</button><p class="hint">以 24 kHz 原始速度导出，包含所选停顿。</p><button class="outline" id="backup-progress">备份阅读记录</button><button class="outline" id="restore-progress">恢复本书记录</button><input type="file" id="restore-input" accept=".json,application/json" hidden>
+          <div class="assistant-panel settings-subsection"><div class="side-heading"><h3>书内检索</h3></div><label for="book-query">搜索书中文字</label><input id="book-query" type="search" placeholder="输入关键词" maxlength="120"><button id="find-text" class="outline">搜索全书</button><button id="extract-chapter" class="outline">提取本章要点</button><p class="hint">检索原文与提取句子，不使用语言模型，不生成回答。</p><div id="assistant-result" class="assistant-result" role="status"></div></div>
+        </section>
+        <section id="settings-model-panel" class="model-panel" role="tabpanel" aria-labelledby="settings-model" hidden>
+          <div class="engine-card"><strong>NeuTTS Mini 1</strong><small>唯一朗读引擎 · 本地推理</small></div><p id="engine-description" class="hint">中文 / 英文 · 本地 WASM 或 WebGPU，不使用其他模型或系统语音。</p>
+          <label for="device">推理后端</label><select id="device"><option value="wasm">CPU · WASM SIMD · 1 线程</option><option value="wasm-mt2" disabled>CPU · WASM SIMD · 2 线程</option><option value="wasm-mt4" disabled>CPU · WASM SIMD · 4 线程</option><option value="webgpu" disabled>GPU · WebGPU（实验）</option></select>
+          <div class="settings-subsection"><div class="side-heading"><h3>模型文件</h3><span id="model-size">—</span></div><div id="runtime-state" class="model-state">正在检测运行组件</div><div id="model-state" class="hint" role="status">正在检查权重缓存…</div><progress id="model-progress" max="1" value="0"></progress><div class="model-files" id="model-files"></div><p class="hint" id="storage-state">正在检查存储配额</p><button class="text-button" id="persist-storage" hidden>申请持久存储</button><label class="check license-check"><input id="model-license" type="checkbox"> 已阅读并接受 <a href="./licenses/index.html" target="_blank" rel="noopener noreferrer">模型许可与署名</a></label><button id="download-model" class="outline">下载 NeuTTS 模型</button><button id="import-model" class="outline">导入 GGUF 权重</button><input id="model-input" type="file" accept=".gguf" multiple hidden><button id="init-model" class="outline">初始化模型</button><button id="clear-model" class="text-button">清除模型缓存</button></div>
+        </section>
+        <section id="settings-advanced-panel" class="compute" role="tabpanel" aria-labelledby="settings-advanced" hidden>
+          <label class="check"><input type="checkbox" id="streaming"> 边合成边播放（实验）</label>
+          <div class="settings-subsection"><div class="side-heading"><h3>设备能力</h3></div><p><span id="gpu-dot" class="dot"></span> <span>WebGPU</span><b id="gpu-status">检测中</b></p><p><span class="dot"></span> <span>WebAssembly</span><b id="wasm-status">检测中</b></p><p><span>多线程隔离</span><b id="thread-status">检测中</b></p><p><span>NeuTTS 本地推理</span><b id="inference-status">未实测</b></p><button id="gpu-probe" class="outline">验证 NeuTTS WebGPU 权重算子</button><div id="gpu-probe-result" class="hint" role="status">读取已导入的真实 Q8_0 权重，检查 GPU 算子数值和读回时间，不是完整模型推理。</div><button id="benchmark" class="outline">运行真实推理测试</button><a class="outline smoke-link" href="./chrome-smoke.html">Chrome 中文合成验收</a><div id="benchmark-result" class="hint" role="status">未测试。设备支持不代表模型可运行。</div><button id="clear-cache" class="text-button">清除朗读音频缓存</button></div>
+          <div class="settings-subsection"><h3>离线应用</h3><p id="pwa-status" class="hint">离线应用检查中…</p><button id="install-app" class="outline" hidden>安装应用</button></div>
+        </section>
+      </div>
+    </div>
+    <div class="settings-footer"><span id="settings-status" role="status" hidden></span><button id="cancel-model" class="outline" hidden>取消当前任务</button><button id="done-settings" class="primary">完成</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

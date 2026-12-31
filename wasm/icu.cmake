@@ -1,0 +1,28 @@
+# The official 2.0.1 ICU CMake target executes its target-built icupkg and uses
+# an assembler incbin directive for host architectures. For cross compilation,
+# create the same ICU libraries from the pinned sources using data prepared by
+# a host icupkg; no target executables are run during the build.
+if(NOT EXISTS "${NEUTTS_ICU_SOURCE}/source/common/sources.txt" OR NOT EXISTS "${NEUTTS_ICU_DATA_C}")
+  message(FATAL_ERROR "Prepare pinned ICU 78.3 and icudt78.c with scripts/icu-prepare.mjs")
+endif()
+set(_icu_src "${NEUTTS_ICU_SOURCE}/source")
+foreach(_part common i18n)
+  file(STRINGS "${_icu_src}/${_part}/sources.txt" _files)
+  list(TRANSFORM _files PREPEND "${_icu_src}/${_part}/")
+  add_library(nr_icu_${_part} STATIC ${_files})
+  target_include_directories(nr_icu_${_part} PUBLIC "${_icu_src}/${_part}")
+  target_compile_definitions(nr_icu_${_part} PUBLIC U_STATIC_IMPLEMENTATION PRIVATE U_ATTRIBUTE_DEPRECATED= U_ENABLE_DYLOAD=0)
+  target_compile_options(nr_icu_${_part} PRIVATE -ffunction-sections -fdata-sections -w)
+  set_target_properties(nr_icu_${_part} PROPERTIES CXX_STANDARD 17)
+endforeach()
+target_compile_definitions(nr_icu_common PRIVATE U_COMMON_IMPLEMENTATION)
+target_compile_definitions(nr_icu_i18n PRIVATE U_I18N_IMPLEMENTATION)
+add_library(nr_icu_data STATIC "${NEUTTS_ICU_DATA_C}")
+target_link_libraries(nr_icu_i18n PUBLIC nr_icu_common)
+add_library(nr_icu_uc INTERFACE)
+target_link_libraries(nr_icu_uc INTERFACE nr_icu_common nr_icu_data)
+add_library(nr_icu_in INTERFACE)
+target_link_libraries(nr_icu_in INTERFACE nr_icu_i18n nr_icu_uc)
+add_library(ICU::uc ALIAS nr_icu_uc)
+add_library(ICU::i18n ALIAS nr_icu_in)
+add_library(ICU::data ALIAS nr_icu_data)

@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "kind": "neutts-controlled-decoder-cpu-reference",
+  "modelInference": false,
+  "linguisticSpeech": false,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "generatedFrames": 3,
+  "postCalibration": "affH",
+  "decoderLayers": 2,
+  "upsampleRatios": [
+    8,
+    6,
+    5,
+    4
+  ],
+  "checkpoints": [
+    "frames",
+    "input",
+    "upsample",
+    "tf0",
+    "tf1",
+    "transformer",
+    "conv0",
+    "stage0",
+    "stage1",
+    "stage2",
+    "stage3",
+    "pcm"
+  ],
+  "samples": 5760,
+  "sampleRate": 24000,
+  "seconds": 0.24,
+  "rms": 0.05072285189916902,
+  "peak": 0.27643290162086487,
+  "prefix": {
+    "maxError": 0,
+    "maxRef": 0.08229634910821915,
+    "relativeL2": 0,
+    "limit": 0.000010822963491082193
+  },
+  "generationMs": 3429.223667,
+  "decoderMs": 640.0596669999995,
+  "testedAt": "2026-12-30T13:46:41.713Z"
+}

@@ -1,0 +1,27 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+build/
+public/neutts-runtime/
+public/.neutts-runtime-stage/
+*.gguf
+
+public/neutts-runtime-mt/
+public/.neutts-runtime-mt-stage/
+
+public/neutts-frontend/
+public/.neutts-frontend-stage/
+
+# Local weights, deployment artifacts and credentials
+model/
+a.out.js
+a.out.wasm
+.env
+.env.*
+.dev.vars*
+.wrangler/
+.npmrc
+.aws/
+.codex/
+.agents/

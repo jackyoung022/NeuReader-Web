@@ -1,0 +1,231 @@
+{
+  "status": "pass",
+  "kind": "neutts-backbone-cpu-reference",
+  "modelInference": false,
+  "modelRevision": "0d00c58515ae2063ef41a9781a64005a0bab6ed0",
+  "inputKind": "controlled-token-embedding-rows",
+  "tokenIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "physicalLayers": 9,
+  "scheduledLayers": 12,
+  "heads": 8,
+  "hiddenSize": 512,
+  "ffn": 2048,
+  "zdim": 128,
+  "schedule": [
+    {
+      "block": 0,
+      "pass": -1
+    },
+    {
+      "block": 1,
+      "pass": -1
+    },
+    {
+      "block": 2,
+      "pass": -1
+    },
+    {
+      "block": 3,
+      "pass": -1
+    },
+    {
+      "block": 4,
+      "pass": -1
+    },
+    {
+      "block": 5,
+      "pass": -1
+    },
+    {
+      "block": 3,
+      "pass": 0
+    },
+    {
+      "block": 4,
+      "pass": 0
+    },
+    {
+      "block": 5,
+      "pass": 0
+    },
+    {
+      "block": 6,
+      "pass": -1
+    },
+    {
+      "block": 7,
+      "pass": -1
+    },
+    {
+      "block": 8,
+      "pass": -1
+    }
+  ],
+  "loop": {
+    "a": 3,
+    "b": 6,
+    "n": 2,
+    "use": 1,
+    "mode": "range"
+  },
+  "checkpoints": [
+    {
+      "size": 4096,
+      "rms": 1.02272431465672,
+      "peak": 4.570207595825195
+    },
+    {
+      "size": 4096,
+      "rms": 1.0508501659013265,
+      "peak": 6.422751426696777
+    },
+    {
+      "size": 4096,
+      "rms": 1.0513432596648817,
+      "peak": 7.982797145843506
+    },
+    {
+      "size": 4096,
+      "rms": 1.0206466413912378,
+      "peak": 9.181876182556152
+    },
+    {
+      "size": 4096,
+      "rms": 1.0850088743286435,
+      "peak": 10.058277130126953
+    },
+    {
+      "size": 4096,
+      "rms": 1.1269790802138497,
+      "peak": 12.250890731811523
+    },
+    {
+      "size": 4096,
+      "rms": 1.1984533016538255,
+      "peak": 10.234795570373535
+    },
+    {
+      "size": 4096,
+      "rms": 1.3630513778813265,
+      "peak": 13.512674331665039
+    },
+    {
+      "size": 4096,
+      "rms": 1.2813794083940289,
+      "peak": 14.244845390319824
+    },
+    {
+      "size": 4096,
+      "rms": 1.2622390066897238,
+      "peak": 15.947535514831543
+    },
+    {
+      "size": 4096,
+      "rms": 1.3164471839321918,
+      "peak": 16.86094856262207
+    },
+    {
+      "size": 4096,
+      "rms": 1.4745369333234362,
+      "peak": 18.400264739990234
+    }
+  ],
+  "projection": {
+    "size": 1024,
+    "rms": 1.5283645547060762,
+    "peak": 6.834772109985352
+  },
+  "prefixInvariance": {
+    "layers": [
+      {
+        "maxError": 0,
+        "maxRef": 3.378258466720581,
+        "relativeL2": 0,
+        "limit": 0.0021891292333602905
+      },
+      {
+        "maxError": 0,
+        "maxRef": 3.7748570442199707,
+        "relativeL2": 0,
+        "limit": 0.0023874285221099855
+      },
+      {
+        "maxError": 0,
+        "maxRef": 5.789445400238037,
+        "relativeL2": 0,
+        "limit": 0.0033947227001190185
+      },
+      {
+        "maxError": 0,
+        "maxRef": 5.779741287231445,
+        "relativeL2": 0,
+        "limit": 0.003389870643615723
+      },
+      {
+        "maxError": 0,
+        "maxRef": 10.058277130126953,
+        "relativeL2": 0,
+        "limit": 0.005529138565063476
+      },
+      {
+        "maxError": 0,
+        "maxRef": 12.250890731811523,
+        "relativeL2": 0,
+        "limit": 0.006625445365905762
+      },
+      {
+        "maxError": 0,
+        "maxRef": 10.211383819580078,
+        "relativeL2": 0,
+        "limit": 0.005605691909790039
+      },
+      {
+        "maxError": 0,
+        "maxRef": 13.512674331665039,
+        "relativeL2": 0,
+        "limit": 0.0072563371658325194
+      },
+      {
+        "maxError": 0,
+        "maxRef": 14.244845390319824,
+        "relativeL2": 0,
+        "limit": 0.0076224226951599125
+      },
+      {
+        "maxError": 0,
+        "maxRef": 15.947535514831543,
+        "relativeL2": 0,
+        "limit": 0.00847376775741577
+      },
+      {
+        "maxError": 0,
+        "maxRef": 16.86094856262207,
+        "relativeL2": 0,
+        "limit": 0.008930474281311036
+      },
+      {
+        "maxError": 0,
+        "maxRef": 18.400264739990234,
+        "relativeL2": 0,
+        "limit": 0.009700132369995118
+      }
+    ],
+    "projection": {
+      "maxError": 0,
+      "maxRef": 5.33840799331665,
+      "relativeL2": 0,
+      "limit": 0.003169203996658325
+    }
+  },
+  "cpuReferenceMs": 1361.6912909999999,
+  "testedAt": "2026-12-30T12:51:35.238Z"
+}
