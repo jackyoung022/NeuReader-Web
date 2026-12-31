@@ -76,3 +76,10 @@ test("production downloads the immutable R2 model before the official fallback",
     assert.deepEqual(modelURLs(name,"localhost"),[modelURL(name)]);
   }
 });
+
+test("Cloudflare-compatible canonical license URL is used",async()=>{
+  const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
+  const build=await readFile(new URL("../scripts/build.mjs",import.meta.url),"utf8");
+  assert.match(html,/href="\.\/licenses\/"/);
+  assert.match(build,/JSON\.stringify\(\["\.\/","\.\/licenses\/",\.\.\.shell\]\)/);
+});

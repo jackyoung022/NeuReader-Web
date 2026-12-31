@@ -17,10 +17,10 @@ if(files.some(f=>/\.gguf$/i.test(f)))throw Error("构建中发现模型权重；
 const hash=createHash("sha256");
 for(const name of files){hash.update(name);hash.update(await readFile(path.join(out,name)));}
 const version=hash.digest("hex").slice(0,20);
-const shell=files.filter(f=>!["_headers","_redirects"].includes(f)&&!/^neutts-(?:runtime(?:-mt)?|frontend)\//.test(f)).map(f=>"./"+f);
+const shell=files.filter(f=>!["_headers","_redirects","index.html","chrome-smoke.html","licenses/index.html"].includes(f)&&!/^neutts-(?:runtime(?:-mt)?|frontend)\//.test(f)).map(f=>"./"+f);
 const runtime=files.filter(f=>/^neutts-(?:runtime(?:-mt)?|frontend)\//.test(f)).map(f=>"./"+f);
 await writeFile(path.join(out,"sw.js"),`// Generated from actual build content; do not hand-edit.
-const VERSION="neureader-web-${version}", SHELL=${JSON.stringify(["./",...shell])}, RUNTIME=${JSON.stringify(runtime)};
+const VERSION="neureader-web-${version}", SHELL=${JSON.stringify(["./","./licenses/",...shell])}, RUNTIME=${JSON.stringify(runtime)};
 const scope=self.registration.scope;
 const urls=new Set(SHELL.map(p=>new URL(p,scope).href));
 const runtimeUrls=new Set(RUNTIME.map(p=>new URL(p,scope).href));
@@ -32,8 +32,8 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{
 self.addEventListener("fetch",event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=="GET"||url.origin!==self.location.origin)return;
-  if(request.mode==="navigate"&&url.href.startsWith(scope)&&!url.pathname.includes("/licenses/")){
-    event.respondWith((async()=>{const cache=await caches.open(VERSION);return (await cache.match(url.pathname.endsWith("/chrome-smoke.html")?new URL("./chrome-smoke.html",scope).href:new URL("./index.html",scope).href))||fetch(request);})());return;
+  if(request.mode==="navigate"&&(url.pathname===new URL("./",scope).pathname||url.pathname===new URL("./index.html",scope).pathname)){
+    event.respondWith((async()=>{const cache=await caches.open(VERSION);return (await cache.match(new URL("./",scope).href))||fetch(request);})());return;
   }
   if(!urls.has(url.href)&&!runtimeUrls.has(url.href))return;
   event.respondWith((async()=>{

@@ -10,11 +10,11 @@
 
 ## 首次部署
 
-在本机通过 `npx wrangler login` 授权。以下命令仅创建新的资源；已存在时复用，勿覆盖其他项目。
+在本机通过 `npx wrangler login` 授权。以下命令仅创建新的资源；已存在时复用，勿覆盖其他项目。Wrangler 4.177+ 首次创建传统 Pages 项目需要 --force（跳过 Workers 自动委派）；后续部署不使用 --force。
 ```sh
 npx wrangler r2 bucket create neureader-web-models
 npx wrangler r2 bucket cors set neureader-web-models --file cloudflare/r2-cors.json
-npx wrangler pages project create neureader-web --production-branch main
+npx wrangler pages project create neureader-web --production-branch main --force
 npx wrangler pages deploy dist --project-name neureader-web --branch main
 ```
 

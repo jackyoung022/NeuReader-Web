@@ -11,11 +11,11 @@ const server=http.createServer(async(req,res)=>{
     if(req.method!=="GET"&&req.method!=="HEAD"){res.writeHead(405);return res.end();}
     const url=new URL(req.url,"http://localhost"),name=decodeURIComponent(url.pathname);
     const app=name==="/"||name==="/index.html"||name==="/chrome-smoke.html"||name==="/styles.css"||/^\/src\/[a-z0-9-]+\.js$/.test(name);
-    const asset=/^\/licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+$/.test(name)||/^\/neutts-runtime(?:-mt)?\/licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+$/.test(name)||/^\/neutts-frontend\/(manifest\.json|frontend\.(mjs|wasm|data)|licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+)$/.test(name)||name==="/manifest.webmanifest"||/^\/icons\/icon-(192|512)\.png$/.test(name)||/^\/neutts-runtime(?:-mt)?\/(manifest\.json|neutts\.(mjs|wasm|data|worker\.(mjs|js)))$/.test(name);
+    const asset=name==="/licenses/"||/^\/licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+$/.test(name)||/^\/neutts-runtime(?:-mt)?\/licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+$/.test(name)||/^\/neutts-frontend\/(manifest\.json|frontend\.(mjs|wasm|data)|licenses\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+)$/.test(name)||name==="/manifest.webmanifest"||/^\/icons\/icon-(192|512)\.png$/.test(name)||/^\/neutts-runtime(?:-mt)?\/(manifest\.json|neutts\.(mjs|wasm|data|worker\.(mjs|js)))$/.test(name);
     const sw=dist&&name==="/sw.js";
     if(!app&&!asset&&!sw){res.writeHead(404);return res.end("Not found");}
     const served=asset&&!dist?path.join(base,"public"):base;
-    const file=await realpath(path.join(served,name==="/"?"/index.html":name));
+    const file=await realpath(path.join(served,name==="/"?"/index.html":name==="/licenses/"?"/licenses/index.html":name));
     if(!file.startsWith(await realpath(served)+path.sep)||!(await stat(file)).isFile())throw Error();
     const data=await readFile(file);
     res.writeHead(200,{"Content-Type":types[path.extname(file)]||"application/octet-stream","Cache-Control":"no-cache","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Cross-Origin-Opener-Policy":"same-origin","Cross-Origin-Embedder-Policy":"require-corp","Cross-Origin-Resource-Policy":"same-origin"});
