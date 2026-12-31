@@ -132,3 +132,10 @@ npm run preview
 自有代码采用 [MIT](LICENSE)，**不包含对 NeuTTS 模型及其派生运行组件的再许可**。完整 [许可与署名](public/licenses/NOTICE.md)、[NeuTTS Open License 1.1](public/licenses/neutts/LICENSE) 及第三方许可随站点提供。商业使用应遵守 NeuTTS 许可第 5 节的收入门槛等条件。
 
 生产部署采用 Cloudflare Pages（`reader.jackyra.com`，备用 `neureader-web.pages.dev`）和 R2（`models.jackyra.com`）。仅模型下载经网络，电子书、本地音频合成和模型缓存仍在用户设备上运行。参阅 [部署指南](docs/cloudflare.md)。
+
+### 移动端朗读兼容与缓冲
+
+- iPhone/iPad：保留 NeuTTS 端侧推理，把校验后的 24 kHz PCM 编码成短 WAV，通过同一个原生 HTML 音频元素播放；用户点击时解锁，支持音频中断后点击继续。支持 Audio Session 的设备声明 playback 类别，旧设备仍可使用媒体元素。iOS 不使用实验性分块 Web Audio 输出。
+- Android：首段较短或测得 RTF 较高时，预先准备下一句；播放中在内存保留最近至多 8 段、16 MiB 的真实 PCM，滚动预取 3 句。持久缓存写入不阻塞下一句；若启用实验性流式输出，使用 1.25 秒缓冲，断流时重新积累缓冲。
+- 不改变原有自然停顿档位或音色、权重，也不使用系统语音或服务端推理。实际 RTF 高于实时播放能力时仍可能等待；可在设置的高级面板查看实际传回的 RTF、切换可用后端或降低语速。
+- 已添加移动播放、暂停恢复、缓冲、取消和内存上限的自动化测试；桌面模拟不能代替 iPhone 17 和 vivo X200 Pro mini 真机的主观听感验收。PWA 更新后须关闭此站所有标签页再重新打开，保留本地模型与图书。

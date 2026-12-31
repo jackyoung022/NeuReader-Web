@@ -2,6 +2,7 @@ import {openEbook} from "./ebook.js";
 import {prepareBook,progress,timeLabel,nextPosition,language,isSpeakableText,nextSpeakableIndex,nextSpeakableTexts,readingPause,prepareSelection,pauseProfile,PAUSE_PROFILES,NATURAL_PAUSE_MS} from "./reading.js";
 import {all,get,put,remove,clear,fingerprint} from "./storage.js";
 import {NeuralSpeech} from "./engines.js";
+import {mobilePlatform} from "./mobile-playback.js";
 import {probeNeuTTSWebGPU} from "./webgpu-probe.js";
 import {runtimeMode,supportsThreads,fetchModeManifest,recommendedMode} from "./runtime-config.js";
 import {MODEL_BYTES,MODEL_ASSETS,MODEL_REVISION,RUNTIME_VERSION,VOICES,modelStatus,downloadModels,saveAsset,removeModels} from "./model.js";
@@ -27,7 +28,10 @@ let storageOK=true,toastTimer;
 let highlightedNode=null,highlightedIndex=-1,highlightedAt=-2,highlightedLen=0;
 let busy=false,modelController=null,taskGeneration=0,initialModeSelected=false;
 let modelReady=null,runtimeAvailable={wasm:null,"wasm-mt2":null,"wasm-mt4":null,webgpu:null};
-const neural=new NeuralSpeech(message=>status(message));
+const platform=mobilePlatform(),lookahead=platform==="desktop"?2:3;
+const neural=new NeuralSpeech(message=>{if(phase!=="paused")status(message);},{platform,onInterruption:message=>{
+  if(phase!=="idle"){phase="paused";status(message);updateControls();}
+}});
 function activeEngine(){return neural;}
 function status(message){
   $("status").textContent=message;
@@ -115,6 +119,7 @@ function updatePausePreview(){
 }
 try{$("pause-profile").value=pauseProfile(localStorage.getItem("neureader-pause-profile"));}catch{}
 updatePausePreview();
+if(platform==="ios"){$("streaming").checked=false;$("streaming").disabled=true;$("streaming").parentElement.title="iOS 使用完整句子和原生音频播放，以保证扬声器输出。";}
 function updateControls(){
   $("play").disabled=busy; $("export-chapter").disabled=busy||!book; $("play").textContent=phase==="playing"||phase==="loading"?"Ⅱ":"▶";
   $("play").title=phase==="playing"||phase==="loading"?"暂停":"播放";$("play").setAttribute("aria-label",$("play").title);
@@ -245,13 +250,13 @@ async function importFiles(files){
   if(last){closeMobileSidebar();await openBook(last);}
   if(!storageOK)toast("浏览器存储不可用，图书仅保留在当前页面。");
 }
-function updateEngineDescription(){$("engine-description").textContent=$("device").value==="webgpu"?"WebGPU 实验后端 · 硬件 GPU 合成 + 官方 WASM 文本前处理；按短片段输出。失败不自动回退，可手动切换 WASM。":"中文 / 英文 · NeuTTS 本地 WASM，不使用其他模型或系统语音。";}
-function settings(){return {voice:$("voice").value,language:$("language").value,device:$("device").value,streaming:$("streaming").checked};}
+function updateEngineDescription(){$("engine-description").textContent=($("device").value==="webgpu"?"WebGPU 实验后端 · 硬件 GPU 合成 + 官方 WASM 文本前处理；按短片段输出。失败不自动回退，可手动切换 WASM。":"中文 / 英文 · NeuTTS 本地 WASM，不使用其他模型或系统语音。")+(platform==="ios"?" · iOS 原生媒体输出":platform==="android"?" · 移动端连续缓冲":"");}
+function settings(){return {voice:$("voice").value,language:$("language").value,device:$("device").value,streaming:platform!=="ios"&&$("streaming").checked};}
 function options(text,token){
-  return {...settings(),rate:+$("rate").value,onBuffering:buffering=>{if(generation===token&&phase!=="paused")status(buffering?"等待下一块 NeuTTS PCM…":"正在朗读 · 流式 WASM");},onBoundary:(at,len,ratio)=>{
+  return {...settings(),rate:+$("rate").value,onBuffering:buffering=>{if(generation===token&&phase!=="paused")status(buffering?"设备正在补充音频缓冲…":"正在朗读 · NeuTTS 分块");},onBoundary:(at,len,ratio)=>{
     if(generation!==token||selectionMode)return;
     fraction=ratio;highlight(at,len);updateControls();
-  },onPlaying:data=>{if(generation===token&&phase!=="paused"){phase="playing";if(!data?.cacheHit&&data?.metrics)$("inference-status").textContent=(data.metrics.backend==="webgpu"?"WebGPU":"WASM")+" 已生成音频";const backend=$("device").value==="webgpu"?"WebGPU":"WASM";status("正在朗读 · NeuTTS"+(data?.cacheHit?" · 缓存":data?.streaming?" · 分块 "+backend:" · "+backend));updateControls();}}};
+  },onPlaying:data=>{if(generation===token&&phase!=="paused"){phase="playing";if(data?.metrics)$("inference-status").textContent=(data.metrics.backend==="webgpu"?"WebGPU":"WASM")+(data.cacheHit?" · 缓存":" 已生成音频")+(Number.isFinite(data.metrics.rtf)?" · RTF "+data.metrics.rtf.toFixed(2):"");const backend=$("device").value==="webgpu"?"WebGPU":"WASM";status("正在朗读 · NeuTTS"+(data?.cacheHit?" · 缓存":data?.streaming?" · 分块 "+backend:" · "+backend));updateControls();}}};
 }
 async function waitForReadingPause(engine,previous,next,played,token){
   if(token!==generation||!next)return;
@@ -274,14 +279,16 @@ async function start(selection=null){
       phase="playing";status("正在朗读选区");updateControls();
       // Bound utterances to the same size as book segments.
       const parts=prepareSelection(selection).filter(item=>item.speakable);if(!parts.length){phase="idle";selectionMode=false;status("选区只有标点或符号，无需朗读");updateControls();highlight();return;}
+      if(platform!=="desktop")await engine.prepareMobileLead(nextSpeakableTexts(parts,0,lookahead),options(parts[0].text,token),()=>{if(token===generation&&phase!=="paused")status("正在准备连续朗读缓冲…");});
       for(let i=0;i<parts.length;i++){
         if(token!==generation)return;
         const item=parts[i],config=options(item.text,token),onPlaying=config.onPlaying;
-        config.onPlaying=data=>{onPlaying(data);if(token===generation)engine.prefetchWindow(nextSpeakableTexts(parts,i+1,2),config);};
+        config.onPlaying=data=>{onPlaying(data);if(token===generation)engine.prefetchWindow(nextSpeakableTexts(parts,i+1,lookahead),config);};
         const played=await engine.speak(item.text,config);
         await waitForReadingPause(engine,item,parts[i+1],played,token);
       }
     }else{
+      if(platform!=="desktop")await engine.prepareMobileLead(nextSpeakableTexts(book.all,index,lookahead),options(book.all[index]?.text,token),()=>{if(token===generation&&phase!=="paused")status("正在准备连续朗读缓冲…");});
       while(token===generation){
         const readable=nextSpeakableIndex(book.all,index);
         if(readable<0){index=Math.max(0,book.all.length-1);fraction=1;phase="idle";selectionMode=false;if(book.all[index]&&book.all[index].chapter!==chapter){chapter=book.all[index].chapter;renderChapter();}highlight();savePosition();status("后续无可朗读文字，已完成");updateControls();return;}
@@ -290,11 +297,11 @@ async function start(selection=null){
         if(phase!=="paused")phase="loading";
         fraction=0;highlight();updateControls();savePosition();
         if($("follow").checked)segmentNodes.get(index)?.scrollIntoView({block:"center",behavior:"smooth"});
-        status("正在查找缓存或合成 · NeuTTS…");
+        if(phase!=="paused")status("正在查找缓存或合成 · NeuTTS…");
         const config=options(item.text,token);
         // Start the next request only once the current PCM starts playing.
         const onPlaying=config.onPlaying;
-        config.onPlaying=data=>{onPlaying(data);if(token===generation)engine.prefetchWindow(nextSpeakableTexts(book.all,index+1,2),config);};
+        config.onPlaying=data=>{onPlaying(data);if(token===generation)engine.prefetchWindow(nextSpeakableTexts(book.all,index+1,lookahead),config);};
         const played=await engine.speak(item.text,config);
         if(token!==generation)return;
         const next=nextSpeakableIndex(book.all,index+1);
@@ -315,7 +322,7 @@ async function start(selection=null){
 function togglePlayback(){
   if(busy)return;
   if(phase==="idle"){start();return;}
-  if(phase==="paused"){activeEngine().resume();phase="playing";status("继续朗读");}
+  if(phase==="paused"){phase="playing";status("继续朗读");activeEngine().resume();}
   else{activeEngine().pause();phase="paused";status("已暂停");}
   updateControls();
 }
@@ -349,7 +356,7 @@ $("read-selection").onpointerdown=e=>e.preventDefault();$("read-selection").onmo
   start(text.slice(0,20000));
 };
 $("bookmark-btn").onclick=()=>{if(!book)return;if(bookmarkList.some(b=>b.index===index)){toast("此处已有书签");return;}bookmarkList.push({index,text:book.all[index].text.slice(0,45),at:Date.now()});savePosition();renderBookmarks();toast("书签已保存");};
-$("clear-cache").onclick=async()=>{if(!busy&&confirm("清除本地 NeuTTS 生成的音频缓存？")){stop("正在清理音频缓存");try{await clear("audio");toast("已清除 NeuTTS 音频缓存");}catch{toast("无法访问音频缓存");}}};
+$("clear-cache").onclick=async()=>{if(!busy&&confirm("清除本地 NeuTTS 生成的音频缓存？")){stop("正在清理音频缓存");try{neural.clearReadyAudio();await clear("audio");toast("已清除 NeuTTS 音频缓存");}catch{toast("无法访问音频缓存");}}};
 $("sleep").onchange=()=>{clearTimeout(sleepTimer);const minutes=+$("sleep").value;sleepDeadline=minutes?Date.now()+minutes*60000:0;
   if(minutes)sleepTimer=setTimeout(()=>{stop("睡眠定时结束");sleepDeadline=0;$("sleep").value="0";},minutes*60000);};
 setInterval(()=>{$("sleep-status").textContent=sleepDeadline?"将在 "+Math.max(0,Math.ceil((sleepDeadline-Date.now())/60000))+" 分钟后停止":"";},1000);
@@ -411,6 +418,7 @@ async function refreshModel(){
   }
   runtimeAvailable={wasm:single,"wasm-mt2":multi,"wasm-mt4":multi,webgpu:gpu};
   updateEngineDescription();updateSetupPrompt();
+  $("audio-output-status").textContent=platform==="ios"?"原生媒体播放":platform==="android"?"Web Audio · 移动缓冲":"Web Audio";
   $("thread-status").textContent=multi?"2 / 4 线程可测试":isolated?"支持 · 缺多线程组件":"无跨域隔离";
   $("runtime-state").textContent=single?(multi?"WASM 1 / 2 / 4 线程已部署":"WASM 单线程已部署"):(multi?"WASM 多线程已部署":"缺少 WASM 运行组件");
   $("runtime-state").classList.toggle("available",single||multi);
@@ -442,7 +450,7 @@ $("model-input").onchange=e=>{const files=[...e.target.files];e.target.value="";
   signal.throwIfAborted();neural.disposeWorker();status("已导入通过 SHA-256 校验的模型");toast("模型导入完成");
 });};
 $("init-model").onclick=()=>task("正在初始化 NeuTTS…",async signal=>{const r=await neural.initialize($("device").value);signal.throwIfAborted();$("inference-status").textContent="已初始化 · 可开始实测";status("模型已初始化 · "+(r.already?"已驻留内存":(r.initMs/1000).toFixed(2)+" 秒"));});
-$("clear-model").onclick=()=>{if(!busy&&confirm("删除浏览器中的 NeuTTS 权重和音频缓存？原始图书不受影响。"))task("正在清理模型…",async()=>{neural.disposeWorker();await removeModels();await clear("audio");$("inference-status").textContent="未实测";$("benchmark-result").textContent="已清除模型，请重新安装并测试";await remove("settings","benchmark");status("模型缓存已清除");});};
+$("clear-model").onclick=()=>{if(!busy&&confirm("删除浏览器中的 NeuTTS 权重和音频缓存？原始图书不受影响。"))task("正在清理模型…",async()=>{neural.disposeWorker();await removeModels();neural.clearReadyAudio();await clear("audio");$("inference-status").textContent="未实测";$("benchmark-result").textContent="已清除模型，请重新安装并测试";await remove("settings","benchmark");status("模型缓存已清除");});};
 function showBenchmark(report){
   const label=report.backend==="webgpu"?"WebGPU（实验）":"WASM · "+(report.threads??1)+" 线程";
   $("inference-status").textContent=label+" 实测完成";
@@ -497,7 +505,11 @@ window.addEventListener("appinstalled",()=>{$("install-app").hidden=true;$("pwa-
 if("serviceWorker" in navigator){
   // Only production build includes a generated app-shell manifest.
   fetch("./sw.js",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return navigator.serviceWorker.register("./sw.js");})
-    .then(()=>{$("pwa-status").textContent="PWA 已注册 · Android/电脑可安装，iOS 使用 Safari 添加到主屏幕";})
+    .then(registration=>{const ready=()=>{$("pwa-status").textContent="新版已就绪 · 关闭此站全部标签页后重新打开";if(phase==="idle"&&!busy)toast("新版已就绪，关闭此站全部标签页后重新打开（模型与图书保留）");};
+      if(registration.waiting&&navigator.serviceWorker.controller)ready();
+      registration.addEventListener("updatefound",()=>{const worker=registration.installing;worker?.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)ready();});});
+      if(!registration.waiting)$("pwa-status").textContent="PWA 已注册 · Android/电脑可安装，iOS 使用 Safari 添加到主屏幕";
+    })
     .catch(()=>{$("pwa-status").textContent="开发模式 · 构建并预览后可验证 PWA 安装";});
 }else $("pwa-status").textContent="当前浏览器不支持 Service Worker";
 await refreshModel();
