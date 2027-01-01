@@ -157,7 +157,7 @@ function renderBooks(){
     const row=make("div","book-row"+(book?.id===b.id?" selected":""));
     const button=make("button","book-card");button.type="button";
     const cover=make("div","book-cover");
-    if(b.cover){const img=make("img");img.src=b.cover;img.alt="";cover.append(img);}else{cover.classList.add(b.id==="demo"?"demo-cover":"generic-cover");cover.append(make("span","cover-title",b.title.slice(0,16)),make("span","cover-format",b.format));}
+    if(b.cover){const img=make("img");img.width=41;img.height=57;img.decoding="async";img.src=b.cover;img.alt="";cover.append(img);}else{cover.classList.add(b.id==="demo"?"demo-cover":"generic-cover");cover.append(make("span","cover-title",b.title.slice(0,16)),make("span","cover-format",b.format));}
     const description=make("div","book-meta");description.append(make("strong","",b.title),make("small","",b.author||b.format),make("small","muted",b.chapters.length+" 个章节"));
     button.append(cover,description);button.addEventListener("click",()=>{closeMobileSidebar();openBook(b.id);});
     row.append(button);
@@ -259,7 +259,7 @@ async function openBook(id){
   index=Math.max(0,Math.min(book.all.length-1,Number.isInteger(saved?.index)?saved.index:0));chapter=book.all[index].chapter;fraction=0;
   const playerCover=$("player-cover");
   playerCover.classList.toggle("sample-art",id==="demo");playerCover.replaceChildren();
-  if(data.cover){const image=make("img");image.alt="";image.src=data.cover;playerCover.append(image);}
+  if(data.cover){const image=make("img");image.width=39;image.height=46;image.decoding="async";image.alt="";image.src=data.cover;playerCover.append(image);}
   else if(id!=="demo")playerCover.textContent=data.title.slice(0,2);
   renderBooks();renderChapter();renderBookmarks();$("assistant-result").replaceChildren();updateControls();
   if(index>0)segmentNodes.get(index)?.scrollIntoView({block:"center"});else $("main").scrollTop=0;

@@ -47,3 +47,9 @@ test("contextual actions are initially hidden and responsive layout preserves pl
   assert.match(app,/if\(needsModelSetup\(\)\)\{showSettings\("model"\)/);
   assert.match(app,/document\.addEventListener\("selectionchange",syncSelectionAction\)/);
 });
+
+test("imported covers stay thumbnail-sized even if new markup meets an old cached stylesheet",()=>{
+  assert.match(app,/image\.width=39;image\.height=46;/);
+  assert.match(app,/img\.width=41;img\.height=57;/);
+  assert.match(css,/\.reader-app \.player-cover img\{[^}]*max-width:100%;max-height:100%/);
+});

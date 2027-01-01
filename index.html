@@ -118,7 +118,7 @@
         <section id="settings-advanced-panel" class="compute" role="tabpanel" aria-labelledby="settings-advanced" hidden>
           <label class="check"><input type="checkbox" id="streaming"> 边合成边播放（实验）</label>
           <div class="settings-subsection"><div class="side-heading"><h3>设备能力</h3></div><p><span id="gpu-dot" class="dot"></span> <span>WebGPU</span><b id="gpu-status">检测中</b></p><p><span class="dot"></span> <span>WebAssembly</span><b id="wasm-status">检测中</b></p><p><span>多线程隔离</span><b id="thread-status">检测中</b></p><p><span>NeuTTS 本地推理</span><b id="inference-status">未实测</b></p><p><span>音频输出</span><b id="audio-output-status">等待页面初始化</b></p><p class="hint">音频输出显示本机播放通道，实际出声需点击朗读确认。</p><button id="refresh-device" class="outline">重新检测设备</button><button id="gpu-probe" class="outline">验证 NeuTTS WebGPU 权重算子</button><div id="gpu-probe-result" class="hint" role="status">读取已导入的真实 Q8_0 权重，检查 GPU 算子数值和读回时间，不是完整模型推理。</div><button id="benchmark" class="outline">运行真实推理测试</button><a class="outline smoke-link" href="./chrome-smoke.html">Chrome 中文合成验收</a><div id="benchmark-result" class="hint" role="status">未测试。设备支持不代表模型可运行。</div><button id="clear-cache" class="text-button">清除朗读音频缓存</button></div>
-          <div class="settings-subsection"><h3>离线应用</h3><p id="pwa-status" class="hint">离线应用检查中…</p><p class="hint">网页版本：2027.01.01-r2 · <a href="./update.html">更新网页</a></p><button id="install-app" class="outline" hidden>安装应用</button></div>
+          <div class="settings-subsection"><h3>离线应用</h3><p id="pwa-status" class="hint">离线应用检查中…</p><p class="hint">网页版本：2027.01.01-r3 · <a href="./update.html">更新网页</a></p><button id="install-app" class="outline" hidden>安装应用</button></div>
         </section>
       </div>
     </div>

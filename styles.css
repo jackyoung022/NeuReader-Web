@@ -319,7 +319,7 @@
 .reader-app .playing{gap:12px}
 .reader-app .player-cover{flex:none;width:39px;height:46px;border-radius:4px 7px 7px 4px;background:#9dbbad;
   display:grid;place-items:center;overflow:hidden;font:13px Georgia,serif;color:#19392e;box-shadow:1px 2px 5px #122f2e2b}
-.reader-app .player-cover img{width:100%;height:100%;object-fit:cover}
+.reader-app .player-cover img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover}
 .reader-app .transport .play-button{background:linear-gradient(145deg,#418172,#184c44);color:#fffdf1;box-shadow:inset 0 1px 2px #d4f8de88,0 3px 8px #173d3538}
 .reader-app .transport .play-button:hover:not(:disabled){background:#296a5d}
 .reader-app .settings-dialog{background-color:color-mix(in srgb,var(--dialog) 94%,transparent);border-radius:22px}
