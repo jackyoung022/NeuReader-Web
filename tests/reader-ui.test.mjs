@@ -17,7 +17,7 @@ test("reader redesign retains every runtime DOM hook without duplicate IDs",()=>
 });
 
 test("technical configuration, diagnostics and export stay in the settings dialog",()=>{
-  for(const id of ["device","voice","language","rate","pause-profile","streaming","sleep","model-license","download-model","import-model","init-model","benchmark","gpu-probe","clear-model","clear-cache","export-chapter","backup-progress","restore-progress","find-text","extract-chapter","install-app","font-smaller","theme-btn"]){
+  for(const id of ["device","voice","language","rate","pause-profile","streaming","sleep","model-license","download-model","import-model","cancel-preparation","benchmark","gpu-probe","clear-model","clear-cache","export-chapter","backup-progress","restore-progress","find-text","extract-chapter","install-app","font-smaller","theme-btn"]){
     assert.ok(byId(splitSettings,id),`Settings control missing: ${id}`);
     assert.equal(byId(reader,id),undefined,`Settings control leaked onto reading surface: ${id}`);
   }

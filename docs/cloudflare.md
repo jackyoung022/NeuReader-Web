@@ -29,5 +29,5 @@ npx wrangler r2 object put "neureader-web-models/$prefix/neutts-backbone-q8_0.gg
 上传两份权重和所有 staged notices，不用 r2.dev 公共开发域名作为生产分发。完整部署后核验如下：
 - Pages HTTPS、COOP/COEP，WebAssembly MIME 和 PWA 安装/离线行为；
 - R2 GET/HEAD、CORS、每份模型字节数和 SHA-256；
-- Chrome 新用户勾选许可下载模型、初始化，实际中文朗读、缓存复用；分别检查 WebGPU 和 WASM 多线程。
+- Chrome 新用户打开首页后自动下载并初始化模型，检查失败后手动重试、实际中文朗读和刷新后的缓存复用；分别检查 WebGPU 和 WASM 多线程。
 - Cloudflare R2 有存储与请求计费；注意账号总用量和预算。R2 不执行模型推理。

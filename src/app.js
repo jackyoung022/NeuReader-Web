@@ -6,7 +6,7 @@ import {mobilePlatform} from "./mobile-playback.js";
 import {audioOutputLabel,boundedCheck,checkDeviceCapabilities} from "./device-diagnostics.js";
 import {probeNeuTTSWebGPU} from "./webgpu-probe.js";
 import {runtimeMode,supportsThreads,fetchModeManifest,recommendedMode} from "./runtime-config.js";
-import {MODEL_BYTES,MODEL_ASSETS,MODEL_REVISION,RUNTIME_VERSION,VOICES,modelStatus,downloadModels,saveAsset,removeModels} from "./model.js";
+import {MODEL_BYTES,MODEL_REVISION,RUNTIME_VERSION,VOICES,modelStatus,downloadModels,saveAsset,removeModels} from "./model.js";
 import {pcm16,wavBlob,MAX_WAV_BYTES,silence16} from "./wav.js";
 import {searchBook,extractChapter} from "./assistant.js";
 const $=id=>document.getElementById(id);
@@ -28,11 +28,12 @@ let books=new Map(),book=null,index=0,chapter=0,phase="idle",generation=0,fracti
 let storageOK=true,toastTimer;
 let highlightedNode=null,highlightedIndex=-1,highlightedAt=-2,highlightedLen=0;
 let busy=false,modelController=null,taskGeneration=0,initialModeSelected=false;
+let preparation=null,preparationError="",showPreparationProgress=false;
 let modelReady=null,runtimeAvailable={wasm:null,"wasm-mt2":null,"wasm-mt4":null,webgpu:null};
 const platform=mobilePlatform(),lookahead=platform==="desktop"?2:3;
 // This is a synchronous routing decision, not a GPU or model readiness test.
 $("audio-output-status").textContent=audioOutputLabel(platform);
-const neural=new NeuralSpeech(message=>{if(phase!=="paused")status(message);},{platform,onInterruption:message=>{
+const neural=new NeuralSpeech(message=>{if(!preparation&&phase!=="paused")status(message);},{platform,onInterruption:message=>{
   if(phase!=="idle"){phase="paused";status(message);updateControls();}
 }});
 function activeEngine(){return neural;}
@@ -105,9 +106,15 @@ $("done-settings").onclick=closeSettings;
 settingsDialog.addEventListener("close",()=>{if(settingsOpener?.isConnected&&!settingsOpener.hidden)settingsOpener.focus();else $("open-settings").focus();settingsOpener=null;});
 $("model-setup").onclick=()=>showSettings("model");
 $("sidebar-backdrop").onclick=()=>{closeMobileSidebar();$("toggle-side").focus();};
-function needsModelSetup(){return modelReady===false||runtimeAvailable[$("device").value]===false;}
+function needsModelSetup(){return !!preparationError||modelReady===false||runtimeAvailable[$("device").value]===false;}
 function updateSetupPrompt(){
+  if(preparation){
+    $("model-setup").hidden=!showPreparationProgress;
+    $("model-setup").textContent="查看模型准备进度";
+    return;
+  }
   $("model-setup").hidden=!needsModelSetup();
+  if(preparationError){$("model-setup").textContent="模型尚未就绪 · 查看并重试";return;}
   $("model-setup").textContent=modelReady===false?"配置 NeuTTS":"配置推理后端";
 }
 function syncSelectionAction(){
@@ -125,7 +132,10 @@ try{$("pause-profile").value=pauseProfile(localStorage.getItem("neureader-pause-
 updatePausePreview();
 if(platform==="ios"){$("streaming").checked=false;$("streaming").disabled=true;$("streaming").parentElement.title="iOS 使用完整句子和原生音频播放，以保证扬声器输出。";}
 function updateControls(){
-  $("play").disabled=busy; $("export-chapter").disabled=busy||!book; $("play").textContent=phase==="playing"||phase==="loading"?"Ⅱ":"▶";
+  const loaded=!!neural.initialized&&neural.device===$("device").value&&!preparationError;
+  $("download-model").disabled=busy||!!preparation||loaded||phase!=="idle";
+  $("download-model").textContent=preparation?"正在准备模型…":preparationError?"重试下载与加载":loaded?"模型已就绪":"下载并加载模型";
+  $("play").disabled=busy; $("export-chapter").disabled=busy||!!preparation||!book; $("play").textContent=phase==="playing"||phase==="loading"?"Ⅱ":"▶";
   $("play").title=phase==="playing"||phase==="loading"?"暂停":"播放";$("play").setAttribute("aria-label",$("play").title);
   $("stop").disabled=phase==="idle";$("stop").hidden=phase==="idle";$("prev").disabled=busy||!book||index===0;$("next").disabled=busy||!book||index>=book.all.length-1;
   $("read-selection").disabled=busy||!book;$("bookmark-btn").disabled=!book;
@@ -136,7 +146,7 @@ function updateControls(){
   $("segment").textContent=book?`${Math.min(index+1,book.all.length)} / ${book.all.length} 段`:"—";
 }
 function stop(message="已停止",preserve=true){
-  generation++;const was=phase;phase="idle";selectionMode=false;neural.stop();fraction=0;status(message);if(preserve&&was!=="idle")savePosition();updateControls();highlight();
+  generation++;const was=phase;phase="idle";selectionMode=false;if(!preparation)neural.stop();fraction=0;status(message);if(preserve&&was!=="idle")savePosition();updateControls();highlight();
 }
 function renderBooks(){
   const list=$("book-list");list.replaceChildren();$("book-count").textContent=(books.size-1)+" 本";
@@ -273,7 +283,11 @@ async function waitForReadingPause(engine,previous,next,played,token){
 }
 async function start(selection=null){
   if(!book||busy)return;
-  if(needsModelSetup()){showSettings("model");status("请先配置本地 NeuTTS");return;}
+  if(preparation){
+    showPreparationProgress=true;updateSetupPrompt();
+    toast("朗读模型正在后台准备，可以继续阅读，稍后再点播放。");return;
+  }
+  if(needsModelSetup()){showSettings("model");status(preparationError||"请先配置本地 NeuTTS");return;}
   initialModeSelected=true;stop("准备朗读…",false);
   const token=++generation;selectionMode=!!selection;const engine=activeEngine();
   phase="loading";updateControls();
@@ -350,7 +364,12 @@ $("next").onclick=()=>{const playing=phase!=="idle";stop();jump(nextPosition(boo
 $("prev-chapter").onclick=()=>chooseChapter(chapter-1);$("next-chapter").onclick=()=>chooseChapter(chapter+1);
 $("language").onchange=()=>{stop("语言已切换");updateVoices();};
 $("voice").onchange=()=>stop("声音已切换");
-$("device").onchange=()=>{initialModeSelected=true;stop("后端已切换");neural.disposeWorker();updateEngineDescription();updateSetupPrompt();try{localStorage.setItem("neureader-device",$("device").value);}catch{}};
+$("device").onchange=()=>{
+  initialModeSelected=true;stop("后端已切换");neural.disposeWorker();
+  updateEngineDescription();updateModelControls();
+  try{localStorage.setItem("neureader-device",$("device").value);}catch{}
+  if(modelReady)void prepareModel();
+};
 $("rate").oninput=()=>{$("rate-value").textContent=(+$("rate").value).toFixed(2).replace(/0$/,"")+"×";updateControls();};
 $("rate").onchange=()=>{if(phase!=="idle")stop("语速已更新，点击继续");};
 $("pause-profile").onchange=()=>{try{localStorage.setItem("neureader-pause-profile",currentPauseProfile());}catch{}updatePausePreview();updateControls();};
@@ -405,15 +424,16 @@ async function refreshModel(){
   // model download, settings, device checks, or the book list.
   await Promise.all([
     boundedCheck(()=>modelStatus(),10000).then(result=>{
-      if(ticket!==modelRefreshVersion||busy)return;
+      if(ticket!==modelRefreshVersion||busy||preparation)return;
       if(result.state==="ok"){
         const m=result.value;modelReady=m.ready;
         $("model-size").textContent=mb(m.bytes)+" / "+mb(MODEL_BYTES);
         $("model-progress").value=m.bytes/MODEL_BYTES;
-        $("model-state").textContent=m.ready?"两份官方 GGUF 已缓存":"缺少模型，请下载或手动导入";
+        $("model-state").textContent=m.ready?(neural.initialized?"模型已就绪 · 两份权重已缓存":"两份官方 GGUF 已缓存"):"缺少模型，请下载或手动导入";
         $("model-files").replaceChildren(...m.files.map(file=>make("div","", (file.ready?"✓ ":"○ ")+(file.name.includes("backbone")?"Backbone":"Decoder")+" · "+mb(file.size))));
       }else if(result.state==="timeout"){$("model-state").textContent="读取模型缓存超时 · 未删除权重，请重试";}
       else{modelReady=false;$("model-state").textContent="浏览器存储不可用，无法持久化模型";}
+      if(preparationError)$("model-state").textContent=preparationError;
       updateSetupPrompt();
     }),
     Promise.all([boundedCheck(()=>navigator.storage?.estimate?.(),4000),boundedCheck(()=>navigator.storage?.persisted?.(),4000)]).then(([quota,persistence])=>{
@@ -461,14 +481,20 @@ function refreshCapabilities(){
   return capabilityRun;
 }
 $("refresh-device").onclick=()=>{if(!busy){void refreshCapabilities();void refreshModel();}};
+function updateModelControls(){
+  for(const id of ["import-model","clear-model","benchmark","gpu-probe","device"])$(id).disabled=busy||!!preparation;
+  $("cancel-preparation").hidden=!preparation;
+  $("cancel-preparation").disabled=preparation?.signal.aborted??false;
+  updateSetupPrompt();updateControls();
+}
 function setBusy(value){
   busy=value;if(value)modelRefreshVersion++;
-  for(const id of ["download-model","import-model","init-model","clear-model","benchmark","gpu-probe","clear-cache","language","voice","device","pause-profile","backup-progress","restore-progress","import-btn"])$(id).disabled=value;
+  for(const id of ["clear-cache","language","voice","pause-profile","backup-progress","restore-progress","import-btn"])$(id).disabled=value;
   $("cancel-model").hidden=!value;$("cancel-task").hidden=!value;$("settings-status").hidden=!value;
-  $("cancel-model").disabled=false;$("cancel-task").disabled=false;updateControls();
+  $("cancel-model").disabled=false;$("cancel-task").disabled=false;updateModelControls();
 }
 async function task(label,action){
-  if(busy)return;
+  if(busy||preparation)return;
   stop(label);const token=++taskGeneration;setBusy(true);modelController=new AbortController();
   try{await action(modelController.signal,token);}
   catch(e){if(token===taskGeneration){const canceled=modelController?.signal.aborted;status(canceled?"任务已取消":e.message);if(!canceled)toast(e.message);}}
@@ -477,18 +503,50 @@ async function task(label,action){
 $("cancel-model").onclick=()=>{if(!modelController)return;modelController.abort();neural.stop();neural.disposeWorker();$("cancel-model").disabled=true;$("cancel-task").disabled=true;status("正在取消任务…");};
 $("cancel-task").onclick=()=>$("cancel-model").click();
 $("persist-storage").onclick=async()=>{try{const granted=await navigator.storage.persist();toast(granted?"已获持久存储许可":"浏览器未授予持久存储许可");await refreshModel();}catch{toast("无法申请持久存储");}};
-function licensed(){if(!$("model-license").checked){toast("请先阅读并确认官方模型许可");return false;}return true;}
-$("download-model").onclick=()=>{if(licensed())task("正在下载 NeuTTS 模型…",async signal=>{
-  await downloadModels({signal,onProgress:(n,total,name)=>{$("model-progress").value=n/total;$("model-state").textContent=name+" · "+mb(n)+" / "+mb(total);}});
-  signal.throwIfAborted();status("模型文件已校验并缓存");toast("模型已下载");
-});};
-$("import-model").onclick=()=>{if(licensed())$("model-input").click();};
-$("model-input").onchange=e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;task("正在校验模型…",async signal=>{
+async function prepareModel(){
+  if(preparation||busy||phase!=="idle")return;
+  const controller=new AbortController(),signal=controller.signal;
+  preparation=controller;preparationError="";showPreparationProgress=false;
+  $("model-state").textContent="正在检查本地模型…";
+  updateModelControls();
+  try{
+    await downloadModels({signal,onProgress:(bytes,total,name)=>{
+      if(signal.aborted)return;
+      $("model-progress").value=bytes/total;
+      $("model-size").textContent=mb(bytes)+" / "+mb(total);
+      $("model-state").textContent="正在准备模型 · "+name;
+    }});
+    signal.throwIfAborted();modelReady=true;
+    $("model-state").textContent="正在加载朗读模型…";
+    if(!initialModeSelected||runtimeAvailable[$("device").value]!==true)await refreshCapabilities();
+    signal.throwIfAborted();
+    const device=$("device").value;
+    if(!runtimeAvailable[device])throw Error("推理后端不可用，请检查运行组件或切换后端后重试。");
+    await neural.initialize(device);
+    signal.throwIfAborted();
+    $("inference-status").textContent="已初始化 · 可开始实测";
+    $("model-state").textContent="模型已就绪";
+    if(showPreparationProgress)status("模型已就绪 · 点击播放开始朗读");
+  }catch(error){
+    preparationError=signal.aborted?"模型准备已取消，可点击重试。":"模型准备失败："+error.message;
+    $("model-state").textContent=preparationError;
+    neural.disposeWorker();
+  }finally{
+    preparation=null;updateModelControls();await refreshModel();
+  }
+}
+$("cancel-preparation").onclick=()=>{
+  if(!preparation)return;
+  preparation.abort();neural.disposeWorker();
+  $("cancel-preparation").disabled=true;$("model-state").textContent="正在取消模型准备…";
+};
+$("download-model").onclick=prepareModel;
+$("import-model").onclick=()=>$("model-input").click();
+$("model-input").onchange=async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;let imported=false;await task("正在校验模型…",async signal=>{
   for(const file of files){signal.throwIfAborted();$("model-state").textContent="校验 "+file.name;await saveAsset(file.name,file,signal);}
-  signal.throwIfAborted();neural.disposeWorker();status("已导入通过 SHA-256 校验的模型");toast("模型导入完成");
-});};
-$("init-model").onclick=()=>task("正在初始化 NeuTTS…",async signal=>{const r=await neural.initialize($("device").value);signal.throwIfAborted();$("inference-status").textContent="已初始化 · 可开始实测";status("模型已初始化 · "+(r.already?"已驻留内存":(r.initMs/1000).toFixed(2)+" 秒"));});
-$("clear-model").onclick=()=>{if(!busy&&confirm("删除浏览器中的 NeuTTS 权重和音频缓存？原始图书不受影响。"))task("正在清理模型…",async()=>{neural.disposeWorker();await removeModels();neural.clearReadyAudio();await clear("audio");$("inference-status").textContent="未实测";$("benchmark-result").textContent="已清除模型，请重新安装并测试";await remove("settings","benchmark");status("模型缓存已清除");});};
+  signal.throwIfAborted();neural.disposeWorker();preparationError="";imported=true;status("已导入通过 SHA-256 校验的模型");toast("模型导入完成");
+});if(imported&&modelReady)void prepareModel();};
+$("clear-model").onclick=()=>{if(!busy&&confirm("删除浏览器中的 NeuTTS 权重和音频缓存？原始图书不受影响。"))task("正在清理模型…",async()=>{neural.disposeWorker();await removeModels();preparationError="";modelReady=false;neural.clearReadyAudio();await clear("audio");$("inference-status").textContent="未实测";$("benchmark-result").textContent="已清除模型，请重新安装并测试";await remove("settings","benchmark");status("模型缓存已清除");});};
 function showBenchmark(report){
   const label=report.backend==="webgpu"?"WebGPU（实验）":"WASM · "+(report.threads??1)+" 线程";
   $("inference-status").textContent=label+" 实测完成";
@@ -551,7 +609,7 @@ if("serviceWorker" in navigator){
     .catch(()=>{$("pwa-status").textContent="开发模式 · 构建并预览后可验证 PWA 安装";});
 }else $("pwa-status").textContent="当前浏览器不支持 Service Worker";
 // Optional diagnostics run in the background, not in the startup chain.
-updateEngineDescription();void refreshCapabilities();void refreshModel();
+updateEngineDescription();void refreshCapabilities();void refreshModel();void prepareModel();
 void boundedCheck(()=>get("settings","benchmark"),8000).then(({value:lastBench})=>{if(lastBench?.results?.length&&$("inference-status").textContent==="未实测"){showBenchmark(lastBench);$("inference-status").textContent="历史实测记录";}});
 updateVoices();books.set(sample.id,sample);const stored=await safe(all("books"));for(const value of stored||[])books.set(value.id,value);
 let lastBook="demo";try{lastBook=localStorage.getItem("neureader-last-book")||"demo";}catch{}

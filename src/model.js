@@ -49,7 +49,14 @@ export async function readModel(name){
   return verifiedBytes(name,record.blob);
 }
 export async function removeModels(){for(const name of Object.keys(MODEL_ASSETS))await remove("models",key(name));}
-export async function downloadModels({signal,onProgress=()=>{}}={}){
+export async function downloadModels(options={}){
+  // A second tab can use files committed by the first tab after it releases the lock.
+  if(globalThis.navigator?.locks){
+    return navigator.locks.request("neureader-download-"+MODEL_REVISION,{signal:options.signal},()=>downloadAssets(options));
+  }
+  return downloadAssets(options);
+}
+async function downloadAssets({signal,onProgress=()=>{}}){
   let done=0;
   for(const [name,asset] of Object.entries(MODEL_ASSETS)){
     signal?.throwIfAborted();
@@ -74,7 +81,7 @@ export async function downloadModels({signal,onProgress=()=>{}}={}){
         }finally{await reader.cancel().catch(()=>{});}
       }catch(e){signal?.throwIfAborted();lastError=e;}
     }
-    if(!blob)throw Error("模型下载或完整性校验失败（"+(lastError?.message||"网络/CORS")+"）。请从官方页面下载后手动导入。");
+    if(!blob)throw Error("模型下载或完整性校验失败（"+(lastError?.message||"网络/CORS")+"）。可重试，或从官方页面下载后手动导入。");
     await saveAsset(name,blob,signal);done+=asset.size;
   }
   onProgress(MODEL_BYTES,MODEL_BYTES,"完成");
