@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f7f3",
-  "theme_color": "#426b56",
+  "background_color": "#dce9e4",
+  "theme_color": "#dce9e4",
   "description": "NeuTTS Mini 1 专用本地有声阅读器",
   "lang": "zh-CN",
   "icons": [
